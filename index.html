@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudhir Yadav · Financial ML, LLM agents, quantitative modelling</title>
+<meta name="description" content="Sudhir Yadav: Data Science &amp; AI student working on stochastic processes, quantitative research and AI research. Financial ML, LLM agents, model validation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171324'/%3E%3Crect x='1' y='1' width='62' height='62' rx='13' fill='none' stroke='%23b6a3f5' stroke-opacity='.5' stroke-width='2'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='600' fill='%23efecf6'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0910">
+<script>
+  // always open at the top, even on reload or with a #section in the address
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  addEventListener('load', () => window.scrollTo(0, 0));
+  addEventListener('pageshow', e => { if (e.persisted) window.scrollTo(0, 0); });
+</script>
+<!-- Link previews (LinkedIn, WhatsApp, X) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sudhir Yadav · Financial ML, LLM agents, quantitative research">
+<meta property="og:description" content="Data Science &amp; AI student exploring the mathematics behind markets and machine learning.">
+<meta property="og:image" content="https://sudhir-yadav28.github.io/og.png">
+<meta property="og:url" content="https://sudhir-yadav28.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0910;
+    --ink: #efecf6;
+    --body: #c3bed3;
+    --muted: #8a85a0;
+    --faint: #5d5972;
+    --line: rgba(255,255,255,.085);
+    --line-2: rgba(255,255,255,.16);
+    --accent: #b6a3f5;
+    --up: #7fcfa4;
+    --warn: #e7c56f;
+    --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
+    --sans: 'IBM Plex Sans', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+    --r: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  body {
+    position: relative; overflow-x: hidden; min-height: 100vh;
+    color: var(--ink); font: 400 16px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    background:
+      radial-gradient(900px 640px at 92% -8%, rgba(109,64,214,.24), transparent 65%),
+      radial-gradient(700px 600px at 4% 58%, rgba(109,64,214,.08), transparent 70%),
+      radial-gradient(700px 600px at 94% 88%, rgba(56,100,200,.08), transparent 70%),
+      var(--bg);
+  }
+  body::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: linear-gradient(180deg, #000, rgba(0,0,0,.35) 1000px, rgba(0,0,0,.2));
+            mask-image: linear-gradient(180deg, #000, rgba(0,0,0,.35) 1000px, rgba(0,0,0,.2));
+  }
+  ::selection { background: rgba(182,163,245,.35); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  b, strong { font-weight: 600; color: var(--ink); }
+  .wrap { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 0 40px; }
+  .label { font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .cite { font: 400 12px/1.5 var(--mono); color: var(--faint); }
+
+  /* ---------- glass ---------- */
+  .glass {
+    position: relative;
+    background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.018) 70%);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--r);
+    -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px -24px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.09);
+  }
+  .lift { transition: transform .3s ease, border-color .3s; }
+  .lift:hover { transform: translateY(-3px); border-color: rgba(182,163,245,.3); }
+
+  .icon {
+    width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; color: #e4dcff;
+    background: linear-gradient(150deg, rgba(167,139,250,.34), rgba(99,102,241,.1));
+    border: 1px solid rgba(255,255,255,.17);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .icon:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.4); }
+  .icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px; border-radius: 10px; font: 500 14.5px/1 var(--sans); transition: background .2s, border-color .2s; }
+  .btn.primary { color: #0f0c18; background: #ddd2ff; }
+  .btn.primary:hover { background: #fff; }
+  .btn.ghost { color: var(--ink); border: 1px solid var(--line-2); }
+  .btn.ghost:hover { border-color: rgba(255,255,255,.4); }
+
+  /* ---------- lightning ---------- */
+  #bolt { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; overflow: hidden; contain: strict; }
+  #bolt path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  #bolt .core { stroke: #f6f3ff; opacity: .82; }
+  #bolt .glow { stroke: #fff; opacity: .1; }
+  #bolt .halo { stroke: #c4b5fd; opacity: .035; }
+  @keyframes flicker { 0%,100%{opacity:.24} 12%{opacity:.32} 20%{opacity:.2} 34%{opacity:.3} 48%{opacity:.22} 60%{opacity:.32} 77%{opacity:.24} 88%{opacity:.29} }
+
+  /* ---------- nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s; }
+  .nav.scrolled { background: rgba(10,9,16,.74); border-color: var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .mark { font: 600 19px/1 var(--serif); letter-spacing: -.01em; }
+  .nav nav { display: flex; align-items: center; gap: 28px; }
+  .nav nav a:not(.btn) { font: 400 14px/1 var(--sans); color: var(--muted); transition: color .2s; }
+  .nav nav a:not(.btn):hover { color: var(--ink); }
+  .nav .btn { height: 34px; padding: 0 13px; font-size: 13.5px; }
+
+  /* ---------- ticker tape ---------- */
+  .tape { position: relative; z-index: 2; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(10,9,16,.85); overflow: hidden; }
+  .tape .run { display: flex; width: max-content; animation: tape 70s linear infinite; }
+  .tape:hover .run { animation-play-state: paused; }
+  .tape ul { display: flex; list-style: none; }
+  .tape li { display: flex; align-items: baseline; gap: 8px; padding: 10px 26px; border-right: 1px solid var(--line); font: 400 12px/1 var(--mono); white-space: nowrap; }
+  .tape li span { color: var(--muted); letter-spacing: .05em; }
+  .tape li b { font-weight: 500; }
+  .tape li i { font-style: normal; font-size: 10px; color: var(--up); }
+  @keyframes tape { to { transform: translateX(-50%); } }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 450px; gap: 64px; align-items: center; min-height: min(calc(100vh - 106px), 760px); padding: 56px 0 64px; }
+  .open { font: 400 13px/1 var(--mono); color: var(--body); }
+  .open::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--up); margin-right: 10px; vertical-align: 1px; }
+  .hero h1 { font: 600 62px/1.02 var(--serif); letter-spacing: -.03em; margin-top: 24px; }
+  .hero .role { font: 400 13px/1.7 var(--mono); color: var(--accent); margin-top: 16px; }
+  .hero .lede { font-size: 17.5px; line-height: 1.7; color: var(--body); margin-top: 22px; max-width: 34em; }
+  .hero .lede + .lede { margin-top: 14px; }
+  .hero .lede:first-of-type { font: 400 22px/1.45 var(--serif); color: var(--ink); letter-spacing: -.01em; max-width: 28em; }
+  .proof { margin-top: 22px; max-width: 36em; border-top: 1px solid var(--line); }
+  .proof div { display: grid; grid-template-columns: 128px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .proof dt { font: 500 11.5px/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .proof dd { font-size: 15.5px; line-height: 1.6; color: var(--body); }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+  .cta .sep { width: 1px; height: 26px; background: var(--line); margin: 0 4px; }
+  .aff { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font: 400 13.5px/1.8 var(--sans); color: var(--muted); max-width: 34em; }
+
+  /* Figure 1 */
+  .figure { padding: 24px 26px 20px; }
+  .fighead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .figcap { font: 600 19px/1.3 var(--serif); margin-top: 8px; letter-spacing: -.01em; }
+  .chart { position: relative; margin-top: 20px; }
+  .gridlines { position: absolute; inset: 0 0 26px 0; }
+  .gridlines i { position: absolute; top: 0; bottom: 0; border-left: 1px dashed rgba(255,255,255,.07); }
+  .row { position: relative; padding-bottom: 17px; }
+  .row b { font: 600 13.5px/1.3 var(--sans); }
+  .row span { font: 400 13px/1.3 var(--sans); color: var(--muted); }
+  .track { position: relative; height: 9px; margin-top: 8px; }
+  .bar { position: absolute; top: 0; height: 9px; border-radius: 2px; background: linear-gradient(90deg, #9a7cf0, #6d8df0); transform-origin: left; animation: grow 1s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .months { position: relative; height: 26px; font: 400 11px/1 var(--mono); color: var(--muted); }
+  .months em { position: absolute; top: 10px; font-style: normal; transform: translateX(-50%); }
+  .months em:first-child { transform: none; }
+  .months em:last-child { transform: translateX(-100%); }
+  .fignote { display: flex; justify-content: space-between; font: 400 12px/1.4 var(--mono); color: var(--muted); margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+  /* ---------- Figure 2: backtest overfitting ---------- */
+  .market { display: grid; grid-template-columns: minmax(0,1fr) 300px; }
+  .market .plot { padding: 24px 22px 18px 26px; }
+  .market .plot .sub { font-size: 14.5px; color: var(--muted); margin-top: 6px; max-width: 40em; }
+  .market svg { display: block; width: 100%; height: auto; overflow: visible; margin-top: 16px; }
+  .market .side { padding: 24px 26px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
+  .market .side p { font-size: 14.5px; line-height: 1.65; color: var(--body); }
+  .market .side dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 400 13px/1.4 var(--sans); }
+  .market .side dt { color: var(--muted); }
+  .market .side dd { font-family: var(--mono); color: var(--ink); text-align: right; }
+  .market .side dd.g { color: var(--up); }
+  .glance { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font: 400 13.5px/1.4 var(--sans); }
+  .glance dt { color: var(--muted); }
+  .glance dd { font-family: var(--mono); font-size: 13px; color: var(--ink); text-align: right; }
+  .mix .k { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .mixbar { display: flex; gap: 3px; height: 10px; border-radius: 3px; overflow: hidden; }
+  .mixkey { list-style: none; margin-top: 10px; font-size: 13px; color: var(--body); }
+  .mixkey li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+  .mixkey li i { width: 8px; height: 8px; border-radius: 2px; }
+  .mixkey li b { margin-left: auto; font: 500 12.5px var(--mono); }
+  .ax text { font: 400 11px var(--mono); fill: #7d7894; }
+  .ax line { stroke: rgba(255,255,255,.07); }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.3,.6,.2,1) .1s; }
+  .draw2 { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s linear 2.5s; }
+  .in .draw, .in .draw2, .static .draw, .static .draw2 { stroke-dashoffset: 0; }
+  .fade { opacity: 0; transition: opacity .5s ease .5s; }
+  .fade2 { opacity: 0; transition: opacity .6s ease 3.6s; }
+  .in .fade, .in .fade2, .static .fade, .static .fade2 { opacity: 1; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; font: 400 12px/1.4 var(--sans); color: var(--muted); }
+  .legend i { display: inline-block; width: 16px; height: 2px; vertical-align: 4px; margin-right: 7px; }
+
+  /* ---------- sections ---------- */
+  section.s { padding: 112px 0 0; }
+  .head { margin-bottom: 36px; max-width: 660px; }
+  .head h2 { font: 600 38px/1.1 var(--serif); letter-spacing: -.02em; margin-top: 12px; }
+  .head p { font-size: 16.5px; color: var(--muted); margin-top: 10px; }
+
+  /* experience */
+  .tl { position: relative; list-style: none; }
+  .tl::before { content: ""; position: absolute; left: 130px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(180deg, rgba(182,163,245,.55), rgba(182,163,245,.05)); }
+  .tl > li { position: relative; display: grid; grid-template-columns: 130px minmax(0,1fr); }
+  .tl > li + li { margin-top: 18px; }
+  .tl time { font: 400 13px/1.5 var(--mono); color: var(--muted); padding-top: 26px; padding-right: 22px; }
+  .tl time b { display: block; font-weight: 500; }
+  .tl > li::after { content: ""; position: absolute; left: 126px; top: 31px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--accent); }
+  .tl > li.now::after { background: var(--accent); }
+  .tl > li.next::after { border-style: dashed; border-color: var(--up); background: transparent; }
+  .tl > li.next time b { color: var(--up); }
+  .nextjob { display: flex !important; align-items: center; justify-content: space-between; gap: 28px; border-style: dashed !important; border-color: rgba(127,207,164,.35) !important; background: rgba(127,207,164,.03) !important; color: inherit; text-decoration: none; }
+  .nextjob .kick { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--up); }
+  .nextjob h3 { margin-top: 10px; }
+  .nextjob .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .nextjob .tags span { font: 400 12.5px/1 var(--sans); color: var(--body); padding: 7px 11px; border: 1px solid rgba(127,207,164,.28); border-radius: 999px; background: rgba(127,207,164,.05); }
+  .nextjob .cta { flex: none; font: 500 14px var(--sans); color: var(--up); padding: 9px 16px; border: 1px solid rgba(127,207,164,.4); border-radius: 10px; transition: background .2s; }
+  .nextjob:hover .cta { background: rgba(127,207,164,.1); }
+  .job { margin-left: 30px; padding: 24px 28px; display: grid; grid-template-columns: minmax(0,1fr) 230px; gap: 36px; align-items: center; }
+  .job h3 { font: 600 23px/1.2 var(--serif); letter-spacing: -.01em; }
+  .job .rl { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 14.5px; color: var(--muted); }
+  .job .rl span + span::before { content: "·"; margin-right: 14px; color: var(--faint); }
+  .job ul { list-style: none; margin-top: 14px; }
+  .job li { position: relative; padding-left: 18px; color: var(--body); font-size: 15.5px; line-height: 1.65; }
+  .job li + li { margin-top: 8px; }
+  .job li::before { content: ""; position: absolute; left: 1px; top: .8em; width: 7px; height: 1px; background: var(--accent); }
+  .minifig { padding-left: 28px; border-left: 1px solid var(--line); }
+  .minifig .k { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .minifig svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .minifig p { font: 400 12px/1.5 var(--sans); color: var(--faint); margin-top: 10px; }
+
+  /* projects */
+  .proj { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+  .card { display: flex; flex-direction: column; padding: 24px 26px 22px; }
+  .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: 40px; }
+  .card .tp { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .card .no { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .card .st { font: 400 12px/1 var(--mono); color: var(--warn); }
+  .card h3 { font: 600 26px/1.2 var(--serif); letter-spacing: -.01em; margin-top: 16px; }
+  .card h3 small { display: block; font: 400 14.5px/1.4 var(--sans); color: var(--muted); margin-top: 4px; letter-spacing: 0; }
+  .card p b { color: var(--ink); font-weight: 600; }
+  .card p { font-size: 15px; line-height: 1.65; color: var(--body); margin-top: 12px; }
+  .card .ft { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .card .stack { font: 400 12px/1.5 var(--mono); color: var(--faint); }
+  .card .go { font: 500 13.5px/1 var(--sans); color: var(--accent); white-space: nowrap; }
+  .card .go:hover { color: #fff; }
+  .card figure { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .card.wide figure { margin-top: 0; padding: 0 0 0 36px; border-top: 0; border-left: 1px solid var(--line); align-self: center; }
+  .card figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .card figcaption { font: 400 12px/1.5 var(--sans); color: var(--faint); margin-top: 10px; }
+
+  .mini { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+  .mini a { display: block; padding: 18px 18px 16px; }
+  .mini b { display: flex; justify-content: space-between; font: 600 14.5px/1.3 var(--sans); }
+  .mini b::after { content: "↗"; font-weight: 400; color: var(--faint); transition: color .2s; }
+  .mini a:hover b::after { color: var(--accent); }
+  .mini a { display: flex !important; flex-direction: column; }
+  .mini span { display: block; font-size: 13.5px; line-height: 1.55; color: var(--muted); margin-top: 7px; }
+  .mini .tv { display: block; width: 100%; max-width: 150px; height: auto; margin-top: auto; padding-top: 14px; overflow: visible; }
+
+  .awards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+  .award { display: flex; gap: 16px; align-items: flex-start; padding: 18px 22px; border-color: rgba(231,197,111,.22); }
+  .award .tro { flex: none; width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; border: 1px solid rgba(231,197,111,.35); color: var(--warn); }
+  .award .tro svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .award p { font-size: 14.5px; line-height: 1.55; color: var(--body); }
+  .award strong { display: block; font-size: 15px; margin-bottom: 2px; }
+  .award a { color: var(--accent); }
+
+  /* methods */
+  .eqs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .eq { padding: 24px 24px 22px; }
+  .eq:not(:nth-child(3n+1)) { border-left: 1px solid var(--line); }
+  .eq:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .eq h4 { display: flex; justify-content: space-between; gap: 12px; font: 600 15px/1.4 var(--sans); }
+  .eq h4 span { font: 400 11px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .eq .math { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-height: 64px; font: italic 400 19px/1.6 var(--serif); color: #fff; margin: 12px 0 4px; }
+  .eq .math i { font-style: normal; }
+  .eq .math sub, .eq .math sup { font-size: .6em; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 0 4px; font-size: .84em; }
+  .frac > span:first-child { border-bottom: 1px solid rgba(255,255,255,.6); padding: 0 4px 2px; }
+  .frac > span:last-child { padding: 2px 4px 0; }
+  .eq p { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin-top: 6px; }
+  .pull { margin: 44px 0 0; padding: 0 0 0 22px; border-left: 1px solid rgba(182,163,245,.5); max-width: 680px; }
+  .pull p { font: italic 400 26px/1.35 var(--serif); color: var(--ink); }
+  .pull footer { margin-top: 10px; font: 400 12px/1.5 var(--mono); color: var(--faint); }
+
+
+  /* notes */
+  .notes { display: grid; gap: 14px; }
+  .note summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px 1fr auto; gap: 18px; align-items: baseline; padding: 22px 26px; }
+  .note summary::-webkit-details-marker { display: none; }
+  .note .nn { font: 500 12px/1 var(--mono); color: var(--accent); }
+  .note h3 { font: 600 21px/1.3 var(--serif); letter-spacing: -.01em; }
+  .note summary p { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+  .note .rt { font: 400 12px/1 var(--mono); color: var(--faint); }
+  .note .rt::after { content: "+"; display: inline-block; margin-left: 12px; font-size: 16px; color: var(--accent); transition: transform .25s; }
+  .note[open] .rt::after { transform: rotate(45deg); }
+  .note .body { padding: 0 26px 24px 88px; max-width: 860px; }
+  .note .body > p { font-size: 15.5px; line-height: 1.7; color: var(--body); }
+  .note .body > p + p, .note .body > .wil + p, .note .body > p + .wil { margin-top: 14px; }
+  .wil { padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: rgba(0,0,0,.22); }
+  .wil .ctl { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-bottom: 8px; }
+  .wil label { display: flex; align-items: center; gap: 12px; font: 400 13px var(--mono); color: var(--muted); }
+  .wil label b { color: var(--ink); font-weight: 500; min-width: 2ch; }
+  .wil input[type=range] { width: 170px; accent-color: #b6a3f5; }
+  .wil svg { display: block; width: 100%; height: auto; max-width: 560px; }
+  .wil #wout { font-size: 14.5px; color: var(--body); margin-top: 6px; }
+  .wil #wout b, .wil #aucout b, .wil #boout b { color: var(--up); font-weight: 600; }
+  .wil b.bad { color: #ef8a8a !important; }
+  .wil .lr { font-size: 11.5px; color: var(--faint); }
+  .wil #aucout, .wil #boout { font-size: 14.5px; color: var(--body); margin-top: 6px; }
+  .wil .cap { font: 400 12px/1.6 var(--mono); color: var(--faint); margin-top: 8px; }
+  .btn.sm { padding: 6px 14px; font-size: 13px; }
+
+  /* case study */
+  .case { margin-top: 16px; border-top: 1px solid var(--line); }
+  .case summary { cursor: pointer; list-style: none; padding-top: 14px; font: 500 14px var(--sans); color: var(--accent); }
+  .case summary::-webkit-details-marker { display: none; }
+  .case summary::after { content: " ↓"; }
+  .case[open] summary::after { content: " ↑"; }
+  .case h4 { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 16px; }
+  .case p { margin-top: 6px !important; }
+  button.btn { cursor: pointer; background: none; }
+
+  /* skills */
+  .skills { padding: 6px 28px; }
+  .skills div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 15px 0; }
+  .skills div + div { border-top: 1px solid var(--line); }
+  .skills dt { font: 500 12px/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .skills dd { display: flex; flex-wrap: wrap; row-gap: 2px; }
+  .skills dd span { font-size: 15px; line-height: 1.9; color: var(--body); }
+  .skills dd span:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--accent); opacity: .7; }
+  .skills div { align-items: center; }
+
+  /* contact */
+  .contact { margin-top: 112px; padding: 52px 48px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 40px; align-items: end; }
+  .contact h2 { font: 600 42px/1.1 var(--serif); letter-spacing: -.02em; margin-top: 14px; }
+  .contact h2 em { font-weight: 400; color: #cbbcff; }
+  .contact p { font-size: 16.5px; color: var(--body); max-width: 32em; margin-top: 14px; }
+  .contact .cta { margin-top: 0; }
+
+  footer.page { padding: 44px 0 52px; font: 400 12px/1.5 var(--mono); color: var(--faint); }
+
+  /* ---------- scroll reveal ---------- */
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .rv.in, .static .rv { opacity: 1; transform: none; }
+  .lift.done { transition: transform .35s ease, border-color .3s; transition-delay: 0s; }
+  .lift.done:hover { transform: translateY(-4px); }
+  .head .label::before { content: ""; display: inline-block; width: 0; height: 1px; background: var(--accent); vertical-align: middle; margin-right: 0; transition: width .9s cubic-bezier(.2,.7,.2,1) .3s, margin .9s .3s; }
+  .head.in .label::before, .static .head .label::before { width: 28px; margin-right: 12px; }
+  .grow { transform: scaleX(0); transform-box: fill-box; transform-origin: left center; transition: transform .8s cubic-bezier(.2,.7,.2,1) .2s; }
+  .in .grow, .static .grow { transform: none; }
+  .pop { opacity: 0; transition: opacity .4s ease .5s; }
+  .in .pop, .static .pop { opacity: 1; }
+
+
+  /* ---------- intro ---------- */
+  #intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #040307; transition: opacity 1s ease, visibility 1s; animation: introfail 0s linear 8s forwards; }
+  #intro.out { opacity: 0; visibility: hidden; }
+  #intro .box { text-align: center; transition: transform 1.1s cubic-bezier(.6,0,.2,1), filter 1s; }
+  #intro.out .box { transform: translateY(-30px) scale(.96); filter: blur(6px); }
+  #intro .nm { font: 600 clamp(42px, 7vw, 88px)/1 var(--serif); letter-spacing: -.03em; color: #fff; white-space: nowrap; }
+  #intro .nm span { display: inline-block; opacity: 0; transform: translateY(28px); filter: blur(12px); animation: letter .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  #intro .ln { height: 1px; width: 0; margin: 26px auto 0; background: linear-gradient(90deg, transparent, #b6a3f5, transparent); animation: iline 1s ease 1.6s forwards; }
+  #intro .tg { margin-top: 18px; font: 400 12.5px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: #8a85a0; opacity: 0; animation: ifade .8s ease 1.9s forwards; }
+  #intro .skip { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; font: 400 11px var(--mono); letter-spacing: .14em; color: #4a4660; opacity: 0; animation: ifade .6s ease 1.2s forwards; }
+  @keyframes letter { to { opacity: 1; transform: none; filter: none; } }
+  @keyframes iline { to { width: min(440px, 70vw); } }
+  @keyframes ifade { to { opacity: 1; } }
+  @keyframes introfail { to { opacity: 0; visibility: hidden; } }
+  html.intro, html.intro body { overflow: hidden; }
+
+  /* hero entrance after the intro */
+  .hero > div > * { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .hero .figure { opacity: 0; transform: translateY(24px); transition: opacity .8s ease .35s, transform .9s cubic-bezier(.2,.7,.2,1) .35s; }
+  .ready .hero > div > *, .ready .hero .figure { opacity: 1; transform: none; }
+  .hero > div > :nth-child(2) { transition-delay: .08s; } .hero > div > :nth-child(3) { transition-delay: .16s; }
+  .hero > div > :nth-child(4) { transition-delay: .24s; } .hero > div > :nth-child(5) { transition-delay: .32s; }
+  .hero > div > :nth-child(6) { transition-delay: .4s; } .hero > div > :nth-child(7) { transition-delay: .48s; }
+  html:not(.ready) .bar { animation-play-state: paused; }
+  .bar { animation-delay: calc(var(--bd, 0s) + .7s) !important; }
+  .nav, .tape { transition: opacity 1s ease .1s, background .3s, border-color .3s; }
+  html:not(.ready) .nav, html:not(.ready) .tape { opacity: 0; }
+
+  .static .bar { animation: none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1040px) {
+    .eqs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .eq:not(:nth-child(3n+1)) { border-left: 0; } .eq:nth-child(2n) { border-left: 1px solid var(--line); }
+    .eq:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .hero { grid-template-columns: 1fr; gap: 44px; min-height: 0; }
+    .figure { max-width: 560px; }
+    .market { grid-template-columns: 1fr; }
+    .market .side { border-left: 0; border-top: 1px solid var(--line); }
+    .job, .card.wide { grid-template-columns: 1fr; gap: 20px; }
+    .minifig { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--line); max-width: 320px; }
+    .card.wide figure { padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+    .proj { grid-template-columns: 1fr; }
+    .mini { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .contact { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 20px; }
+    .nav nav a:not(.btn) { display: none; }
+    .hero { padding: 40px 0 52px; }
+    .hero h1 { font-size: 46px; }
+    .hero .lede:first-of-type { font-size: 20px; }
+    .proof div { grid-template-columns: 1fr; gap: 2px; }
+    .figure, .market .plot { padding: 20px 16px 16px; }
+    section.s { padding-top: 84px; }
+    .head h2 { font-size: 31px; }
+    .tl::before { left: 4px; }
+    .tl > li { grid-template-columns: 1fr; }
+    .tl > li::after { left: 0; top: 5px; }
+    .tl time { padding: 0 0 10px 24px; }
+    .tl time b { display: inline; margin-right: 8px; }
+    .nextjob { flex-direction: column; align-items: flex-start !important; gap: 16px; }
+    .job { margin-left: 24px; padding: 20px 18px 22px; }
+    .mini, .awards, .eqs { grid-template-columns: 1fr; }
+    .eq:nth-child(2n) { border-left: 0; }
+    .eq:not(:nth-child(3n+1)) { border-left: 0; }
+    .eq:nth-child(n+2) { border-top: 1px solid var(--line); }
+    .skills div { grid-template-columns: 1fr; gap: 2px; }
+    .note summary { grid-template-columns: 1fr auto; } .note .nn { display: none; }
+    .note .body { padding: 0 18px 20px; } .note summary { padding: 18px; }
+    .wil input[type=range] { width: 130px; }
+    .contact { padding: 40px 22px; margin-top: 84px; }
+    .contact h2 { font-size: 33px; }
+    .pull p { font-size: 22px; }
+    #bolt { opacity: .5; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #bolt .glow, .bar, .tape .run { animation: none; }
+    .rv, .hero > div > *, .hero .figure { opacity: 1; transform: none; filter: none; transition: none; }
+    .grow { transform: none; transition: none; } .pop { opacity: 1; transition: none; }
+    #intro { display: none; }
+    .draw, .draw2 { stroke-dashoffset: 0; transition: none; }
+    .fade, .fade2 { opacity: 1; transition: none; }
+    .lift:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <div class="box">
+    <div class="nm"><span style="animation-delay:0.550s">S</span><span style="animation-delay:0.605s">u</span><span style="animation-delay:0.660s">d</span><span style="animation-delay:0.715s">h</span><span style="animation-delay:0.770s">i</span><span style="animation-delay:0.825s">r</span><span style="animation-delay:0.880s">&nbsp;</span><span style="animation-delay:0.935s">Y</span><span style="animation-delay:0.990s">a</span><span style="animation-delay:1.045s">d</span><span style="animation-delay:1.100s">a</span><span style="animation-delay:1.155s">v</span></div>
+    <div class="ln"></div>
+    <div class="tg">Financial ML · LLM agents · Statistics</div>
+  </div>
+  <div class="skip">click to skip</div>
+</div>
+
+<svg id="bolt" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="soft" x="-50%" y="-5%" width="200%" height="110%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <filter id="wide" x="-50%" y="-5%" width="200%" height="110%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <g id="halo"></g><g id="glow"></g><g id="core"></g>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">Sudhir Yadav</a>
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#methods">Methods</a>
+      <a href="#notes">Notes</a>
+      <a href="#contact">Contact</a>
+      <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ticker tape: results from my own work, styled as a market tape -->
+<div class="tape" id="tape" aria-label="Selected results">
+  <div class="run">
+    <ul>
+      <li><span>CREDIT AUC</span><b>0.88</b><i>▲</i></li>
+      <li><span>GINI</span><b>0.76</b><i>▲</i></li>
+      <li><span>DEFECTS CAUGHT</span><b>6/6</b><i>▲</i></li>
+      <li><span>MANUAL REVIEW</span><b>−70%</b><i>▼</i></li>
+      <li><span>JUNK OCR LINES</span><b>21 → 13</b><i>▼</i></li>
+      <li><span>AQI RMSE, 1 DAY</span><b>53.0 → 44.6</b><i>▼</i></li>
+      <li><span>RISK-SCORE AUC</span><b>0.93</b><i>▲</i></li>
+      <li><span>STATEMENTS / MO</span><b>500+</b><i>▲</i></li>
+      <li><span>MARKETPLACES</span><b>25+</b><i>▲</i></li>
+      <li><span>HACKATHON WINS</span><b>2</b><i>▲</i></li>
+    </ul>
+  </div>
+</div>
+
+<div class="wrap" id="top">
+  <main>
+    <!-- ======== hero ======== -->
+    <div class="hero">
+      <div>
+        <span class="open">Open to quant research, AI research &amp; financial-ML internships</span>
+        <h1>Sudhir Yadav</h1>
+        <div class="role">Financial ML · LLM agents · statistical modelling</div>
+        <p class="lede">Data Science &amp; AI student exploring the mathematics behind markets and machine learning: stochastic processes, quantitative research and AI research.</p>
+        <dl class="proof about">
+          <div><dt>Current focus</dt><dd>Probability theory, convex optimisation, martingales, stochastic processes, reliable AI systems</dd></div>
+          <div><dt>Interests</dt><dd>Quantitative finance, game theory, market microstructure, AI research</dd></div>
+          <div><dt>Skills</dt><dd>Time-series analysis, statistical modelling, model validation, machine learning, LLM agents, Python &amp; SQL</dd></div>
+        </dl>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See the work</a>
+          <a class="btn ghost" href="mailto:y.sudhir2804@gmail.com">Email</a>
+          <span class="sep" aria-hidden="true"></span>
+          <a class="icon" href="https://github.com/Sudhir-Yadav28" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-6.9A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.5 6.4 6.9a3.4 3.4 0 0 0-.9 2.6V22"/></svg></a>
+          <a class="icon" href="https://www.linkedin.com/in/sudhir-yadav-a53a7b376/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+        <p class="aff">Data Science &amp; AI at Masters' Union, Gurugram, and IIT Guwahati (online).</p>
+      </div>
+
+      <figure class="glass figure">
+        <div class="fighead"><span class="label">Figure 1</span><span class="cite">2026</span></div>
+        <figcaption class="figcap">Industry experience</figcaption>
+        <div class="chart" id="chart" role="img" aria-label="Timeline of four internships in 2026: Branding Pioneers Feb to Apr, Crefio Apr to Jun, Pocket Fund Jun to Sep, VisorVolt Nov to now."></div>
+        <p class="fignote"><span>4 roles · 11 months</span><span>PE · fintech · CV</span></p>
+      </figure>
+    </div>
+
+    <!-- ======== Figure 2: my results at a glance ======== -->
+    <figure class="glass market rv" id="market">
+      <div class="plot">
+        <div class="fighead"><span class="label">Figure 2 · my work in one chart</span><span class="cite">numbers from my resume and project repos</span></div>
+        <figcaption class="figcap">Key results, from baseline to my version</figcaption>
+        <p class="sub">Grey is where it started, colour is where my work got it.</p>
+        <div id="dumb" role="img" aria-label="Six results, each from a baseline to Sudhir's result: credit-risk AUC 0.50 to 0.88; manual review cut by 70 percent; defects caught 3 of 6 to 6 of 6; AQI forecast error 16 percent lower than copying yesterday; vehicle serious-fault AUC 0.89 to 0.93; junk OCR lines reduced 38 percent."></div>
+        <div class="legend"><span><i style="background:#7fcfa4"></i>finance</span><span><i style="background:#b6a3f5"></i>AI agents &amp; evaluation</span><span><i style="background:#e7c56f"></i>forecasting &amp; ML</span><span><i style="background:#7ea6f0"></i>operations &amp; automation</span><span><i style="background:#6b6680"></i>baseline</span></div>
+      </div>
+      <div class="side">
+        <span class="label">At a glance</span>
+        <dl class="glance">
+          <dt>Internships</dt><dd>4</dd>
+          <dt>Sectors</dt><dd>PE · fintech · CV</dd>
+          <dt>Hackathon wins</dt><dd>2</dd>
+          <dt>Key results</dt><dd>6</dd>
+          <dt>Studying</dt><dd>Data Science &amp; AI</dd>
+        </dl>
+        <div class="mix">
+          <div class="k">Results by area</div>
+          <div id="mix"></div>
+        </div>
+        <p>The common thread: every number has a baseline, and every baseline is written down.</p>
+      </div>
+    </figure>
+
+    <!-- ======== experience ======== -->
+    <section class="s" id="experience">
+      <div class="head rv">
+        <span class="label">§1 · Experience</span>
+        <h2>Four internships, one thread</h2>
+        <p>Every role put a model or an agent in front of real data, and every one had a number to answer to.</p>
+      </div>
+      <ol class="tl">
+        <li class="next rv">
+          <time><b>Next →</b>&nbsp;</time>
+          <a class="glass job nextjob lift" href="#contact">
+            <div>
+              <div class="kick">↗ Next chapter</div>
+              <h3>Your Organisation</h3>
+              <div class="rl"><span>Incoming Intern</span><span>Wherever you build</span></div>
+              <div class="tags"><span>Quant research</span><span>AI research</span><span>Machine learning</span><span>Data science</span><span>Financial ML</span></div>
+            </div>
+            <span class="cta">Let's talk →</span>
+          </a>
+        </li>
+        <li class="now rv">
+          <time><b>Nov 2026</b>present</time>
+          <div class="glass job lift">
+            <div>
+              <h3>VisorVolt</h3>
+              <div class="rl"><span>AI Forward Deployed Engineer</span><span>Computer vision</span><span>Noida (on-site, full-time intern)</span></div>
+              <ul>
+                <li>Improved a document reader (Qwen3-VL-4B vision-language model on vLLM) that turns invoices and dispatch notes into stock records in the client's Warehouse Management System; in a 26-page A/B test, junk lines fell from <b>21 to 13</b> and grouped invoice items were split correctly.</li>
+                <li>Built the Kotlin Android app for SEUIC handheld barcode scanners: every scan is saved on the device first, queued when Wi-Fi drops, and synced so retries are never counted twice. Built the matching pallet-tracking API and admin reports.</li>
+                <li>Designed per-item stock rules that combine documents and scans, and flag lines that don't match instead of guessing.</li>
+              </ul>
+            </div>
+            <figure class="minifig"><div class="k">Junk lines, 26-page A/B</div><div id="f-visor"></div><p>Fewer junk lines after my changes, and grouped invoice items now split correctly.</p></figure>
+          </div>
+        </li>
+        <li class="rv">
+          <time><b>Jun – Sep</b>2026</time>
+          <div class="glass job lift">
+            <div>
+              <h3>Pocket Fund</h3>
+              <div class="rl"><span>Full Stack &amp; AI Engineer</span><span>Private equity</span><span>Mumbai (on-site, full-time intern)</span></div>
+              <ul>
+                <li>Core engineer on the Private Equity Operating System, an AI-native platform for acquisition deals under $10M; shipped full-stack features and integrations across APIs, UI and third-party services.</li>
+                <li>Built LangGraph agents and document-extraction workflows that turn CIMs, P&amp;Ls, Excel files and scanned statements into structured financial data, with a confidence score on every cell.</li>
+                <li>Researched acquisition deals and AI methods for private equity; built an AI searcher and Playwright scrapers across <b>25+ broker marketplaces</b> that generate proprietary, mandate-matched acquisition leads.</li>
+              </ul>
+            </div>
+            <figure class="minifig"><div class="k">Per-cell confidence</div><div id="f-pocket"></div><p>Illustrative: low-confidence cells are flagged for a human instead of guessed.</p></figure>
+          </div>
+        </li>
+        <li class="rv">
+          <time><b>Apr – Jun</b>2026</time>
+          <div class="glass job lift">
+            <div>
+              <h3>Crefio</h3>
+              <div class="rl"><span>AI/ML Engineer</span><span>Fintech lending</span><span>Gurugram (on-site, full-time intern)</span></div>
+              <ul>
+                <li>Built XGBoost and logistic-regression credit-risk models on real applicant data, reaching <b>~0.88 AUC</b> (Gini ~0.76) on loan-eligibility classification; owned feature engineering and evaluation with the CTO.</li>
+                <li>Designed statistical transaction classification using the coefficient of variation, outlier-resistant MAD-based z-scores, and decay weighting that gives recent activity more weight.</li>
+                <li>Built a dual-agent bank-statement auditing system that cut manual processing by <b>~70%</b> across 500+ statements a month; self-hosted Qwen3-14B (AWQ) in Docker.</li>
+              </ul>
+            </div>
+            <figure class="minifig"><div class="k">ROC · AUC 0.88</div><div id="roc"></div><p>Illustrative curve at the model's AUC, not its exact shape.</p></figure>
+          </div>
+        </li>
+        <li class="rv">
+          <time><b>Feb – Apr</b>2026</time>
+          <div class="glass job lift">
+            <div>
+              <h3>Branding Pioneers</h3>
+              <div class="rl"><span>AI Intern</span><span>Gurugram (on-site, full-time intern)</span></div>
+              <ul>
+                <li>Built a FastAPI AI-CRM backend for lead scoring, intent classification and automated responses, handling <b>200+ interactions a day</b>.</li>
+                <li>Developed n8n and GPT-4 workflows that turn voice and text into actions across Telegram, Google Calendar and Gmail, cutting manual work by <b>~50%</b>.</li>
+              </ul>
+            </div>
+            <figure class="minifig"><div class="k">Manual work, indexed</div><div id="f-bp"></div><p>Roughly half the manual work after automation.</p></figure>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ======== projects ======== -->
+    <section class="s" id="projects">
+      <div class="head rv">
+        <span class="label">§2 · Projects</span>
+        <h2>Selected work</h2>
+        <p>Agents that are tested before they are trusted, forecasting and risk models, and tools for decisions about money.</p>
+      </div>
+      <div class="proj">
+        <article class="glass card wide lift rv">
+          <div style="display:flex;flex-direction:column">
+            <div class="tp"><span class="no">2.1 · Agent evaluation</span><span class="st">● building · team of 3</span></div>
+            <h3>NeuroNetwork<small>A release gate for agents that take actions</small></h3>
+            <p>Runs each agent in a mock MCP environment, compares the database before and after, and returns <em>ship</em>, <em>conditional</em> or <em>block</em> with evidence that can be replayed. An agent counts as reliable only if all five repeated trials pass, reported with 95% Wilson intervals.</p>
+            <p>Red-teaming the graders and fixing them cut successful evasions from 18 of 23 to 0 of 22.</p>
+            <details class="case">
+              <summary>Read the case study</summary>
+              <h4>Problem</h4>
+              <p>Agents that take actions (write to a database, call tools) are usually judged by reading their final message. An agent can say the right thing and still do the wrong thing.</p>
+              <h4>Approach</h4>
+              <p>Run every agent in a mock MCP environment, snapshot the database before and after, and grade what changed, not what was said. Each agent runs five times; it counts as reliable only if all five pass. The gate returns <em>ship</em>, <em>conditional</em> or <em>block</em> with replayable evidence, and blocks whenever a policy breach reproduces.</p>
+              <h4>Results</h4>
+              <p>On a small hold-out set it caught 6 of 6 seeded defects with 0 of 5 false flags, against 3 of 6 and 2 of 5 for a text-only LLM judge. Red-teaming our own graders found ways to fool them; after fixes, successful evasions fell from 18 of 23 to 0 of 22.</p>
+              <h4>Limits and next steps</h4>
+              <p>The hold-out set is small, so the intervals are wide (6 of 6 only rules out rates below about 0.61). The next step is a larger and more varied set of seeded defects.</p>
+            </details>
+            <div class="ft"><span class="stack">Python · LangGraph · MCP · LLM-as-a-judge</span></div>
+          </div>
+          <figure>
+            <div id="wilson" role="img" aria-label="Defects caught: release gate 6 of 6, interval 0.61 to 1.00; text-only judge 3 of 6, interval 0.19 to 0.81. False flags: gate 0 of 5, interval 0 to 0.43; judge 2 of 5, interval 0.12 to 0.77."></div>
+            <figcaption>Figure 3 · Small hold-out set. Dots are rates, bars are 95% Wilson intervals.</figcaption>
+          </figure>
+        </article>
+
+        <article class="glass card wide lift rv">
+          <div style="display:flex;flex-direction:column">
+            <div class="tp"><span class="no">2.2 · Time series</span></div>
+            <h3>Delhi AQI Forecast<small>Forecasting daily air quality 1, 7 and 30 days ahead</small></h3>
+            <p>Seven years of hourly readings from one Delhi station, cleaned into a daily series, made stationary (ADF and KPSS), and modelled nine ways, from persistence to SARIMAX with Fourier terms and LightGBM. The model was chosen on 2022 and scored once on 2023, a year it never saw.</p>
+            <p>One day ahead it catches <b>87% of Very Poor days</b>, and 93% of its warnings are right, with RMSE 16% below copying yesterday (Diebold–Mariano p &lt; 0.001). Stubble burning lifts AQI by about 17%; the 2020 lockdown cut it by about 31%.</p>
+            <details class="case">
+              <summary>Read the case study</summary>
+              <h4>Question</h4>
+              <p>How well can daily AQI be forecast 1, 7 and 30 days ahead, well enough to support early health warnings above 300 (Very Poor)? Four expectations were written down before any model was fitted.</p>
+              <h4>Approach</h4>
+              <p>Stuck sensors removed, capped readings kept, days with under 18 readings left missing. ADF and KPSS disagreed on the de-seasonalised series, so both routes (Fourier terms with d = 0, and differencing with d = 1) were modelled and 2022 decided. Every forecast used only data up to its origin day. The selected model is SARIMAX(2,0,2) on log AQI with three Fourier pairs, event flags and the origin day's late-evening readings.</p>
+              <h4>Results</h4>
+              <p>RMSE on 2023: 44.6, 59.7 and 62.4 at 1, 7 and 30 days; 95% intervals covered the actual value 94–99% of the time. Gains were tested with block bootstrap and Diebold–Mariano.</p>
+              <h4>Limits</h4>
+              <p>Beyond a few days the seasonal average does most of the work (p = 0.13 and 0.10 against it), and the Diwali effect can't be separated from zero with only five Diwalis. One station only.</p>
+            </details>
+            <div class="ft"><span class="stack">Python · statsmodels SARIMAX · LightGBM · Diebold–Mariano</span><a class="go" href="https://github.com/sudhir-yadav28/delhi-aqi-forecast" target="_blank" rel="noopener">Code ↗</a></div>
+          </div>
+          <figure>
+            <div id="aqi" role="img" aria-label="2023 test RMSE by forecast horizon. SARIMAX: 44.6 at 1 day, 59.7 at 7 days, 62.4 at 30 days. Copy yesterday: 53.0, 79.3, 104.7. Seasonal average: 65.7 at every horizon."></div>
+            <figcaption>Figure 4 · Error on 2023 (RMSE, lower is better), against two simple baselines.</figcaption>
+          </figure>
+        </article>
+
+        <article class="glass card wide lift rv">
+          <div style="display:flex;flex-direction:column">
+            <div class="tp"><span class="no">2.3 · Machine learning</span><span class="st">synthetic data</span></div>
+            <h3>Vehicle Inspection Risk Score<small>Which cars should a workshop look at first?</small></h3>
+            <p>Predicts whether a technician will confirm a High or Critical fault, from the customer's complaint, sensor telemetry and vehicle history, then turns the probability into a calibrated 1–10 score an operations team can act on: a 7 means about a 60–70% chance of a serious fault.</p>
+            <p>Gradient boosting reaches <b>ROC-AUC 0.93 on vehicles it has never seen</b> (0.940 ± 0.006 over five splits). Scores 8–10 catch <b>81% of serious faults</b> from half the inspections.</p>
+            <details class="case">
+              <summary>Read the case study</summary>
+              <h4>Problem</h4>
+              <p>One number per vehicle that is monotonic in the predicted probability, bounded to 1–10, calibrated and explainable to an operations manager.</p>
+              <h4>Approach</h4>
+              <p>Each vehicle appears about 101 times, so every split is grouped by vehicle to stop leakage: 126 for training, 32 for calibration, 40 for testing. Three models tuned with 5-fold GroupKFold; isotonic calibration on held-out vehicles; equal-width probability bands for the score; permutation importance to explain it.</p>
+              <h4>Results</h4>
+              <p>No single sensor ranks severity on its own (best AUC about 0.61). The signal is in complaint × sensor interactions: where the complaint alone is ambiguous (60% of cases), AUC rises from 0.67 to 0.91. Test Brier score 0.094.</p>
+              <h4>Limits</h4>
+              <p>The data is synthetic, modelled on a pre-delivery inspection workflow, so the results describe that data, not real workshop performance.</p>
+            </details>
+            <div class="ft"><span class="stack">Python · scikit-learn · HistGradientBoosting · isotonic calibration</span><a class="go" href="https://github.com/sudhir-yadav28/vehicle-inspection-risk-score" target="_blank" rel="noopener">Code ↗</a></div>
+          </div>
+          <figure>
+            <div id="vir" role="img" aria-label="Test ROC-AUC on held-out vehicles: complaint only 0.839, sensors only 0.854, logistic regression on all inputs 0.89, gradient boosting on all inputs 0.93."></div>
+            <figcaption>Figure 5 · Test ROC-AUC on held-out vehicles. 0.5 is a coin flip.</figcaption>
+          </figure>
+        </article>
+
+        <article class="glass card lift rv">
+          <div class="tp"><span class="no">2.4 · Portfolios</span></div>
+          <h3>PortfolioAdvisor<small>Agentic portfolio rebalancing</small></h3>
+          <p>A six-stage workflow for drift detection, rebalancing proposals, execution review and reporting, with a human approving every trade. Computes beta against the Nifty, 30-day annualised volatility, sector exposure and P&amp;L.</p>
+          <figure>
+            <div id="drift" role="img" aria-label="Illustration: a portfolio weight drifts away from its 40% target and a rebalance is proposed when it leaves the plus or minus 5% band."></div>
+            <figcaption>How it works: weight drifts, leaves the band, a rebalance is proposed. Illustrative.</figcaption>
+          </figure>
+          <div class="ft"><span class="stack">LangGraph · Streamlit · Alpha Vantage</span><a class="go" href="https://github.com/sudhir-yadav28/Trade-Portfolio-advisor" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+
+        <article class="glass card lift rv">
+          <div class="tp"><span class="no">2.5 · Retrieval</span></div>
+          <h3>CatalogRAG<small>Conversational recommendation agent</small></h3>
+          <p>Asks follow-up questions and recommends from a 377-item catalogue, fusing BM25 and embedding search with Reciprocal Rank Fusion. Recall@10 rose from 0.11 to 0.94; nine behaviour tests cover prompt injection, off-topic requests and invented links.</p>
+          <figure>
+            <div id="recall" role="img" aria-label="Pipeline: the question goes to BM25 keyword search and to embedding search; Reciprocal Rank Fusion merges both lists into the top 10 recommendations."></div>
+            <figcaption>How it works: two searches, one fused ranking.</figcaption>
+          </figure>
+          <div class="ft"><span class="stack">FastAPI · hybrid RAG · BM25 · Gemini</span><a class="go" href="https://github.com/sudhir-yadav28/catalog-rag" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+      </div>
+
+      <div class="mini">
+        <a class="glass lift rv" href="https://github.com/Sudhir-Yadav28/doom-harness" target="_blank" rel="noopener"><b>DOOM Harness</b><span>The model proposes, the harness decides: 7 of 7 hits against 1 of 3 without it, in one recorded run.</span><svg class="tv" viewBox="0 0 120 30" aria-hidden="true"><text x="0" y="9" style="font:400 8.5px var(--mono);fill:#8a85a0">harness</text><rect x="44" y="2" width="62" height="7" rx="2" fill="rgba(255,255,255,.06)"/><rect x="44" y="2" width="62" height="7" rx="2" fill="#7fcfa4"/><text x="0" y="25" style="font:400 8.5px var(--mono);fill:#8a85a0">without</text><rect x="44" y="18" width="62" height="7" rx="2" fill="rgba(255,255,255,.06)"/><rect x="44" y="18" width="20.7" height="7" rx="2" fill="#9b95b3"/><text x="110" y="9" style="font:500 8px var(--mono);fill:#7fcfa4">7/7</text><text x="110" y="25" style="font:500 8px var(--mono);fill:#9b95b3">1/3</text></svg></a>
+        <a class="glass lift rv" href="https://github.com/Sudhir-Yadav28/Creditsage-sudhir-yadav" target="_blank" rel="noopener"><b>CreditSage</b><span>Loan-advisory agent routing to eligibility, product-match and EMI tools.</span><svg class="tv" viewBox="0 0 120 30" aria-hidden="true"><circle cx="8" cy="15" r="5" fill="none" stroke="#b6a3f5"/><path d="M13 15 C 30 15, 30 4, 46 4 M13 15 H46 M13 15 C 30 15, 30 26, 46 26" fill="none" stroke="rgba(182,163,245,.5)"/><g style="font:400 8px var(--mono);fill:#a6a0bd"><text x="50" y="7">eligibility</text><text x="50" y="18">product</text><text x="50" y="29">EMI</text></g></svg></a>
+        <a class="glass lift rv" href="https://github.com/Sudhir-Yadav28/asr-shootout" target="_blank" rel="noopener"><b>ASR Shootout</b><span>Five speech models on Hinglish, scored with alias-aware entity hits.</span><svg class="tv" viewBox="0 0 120 30" aria-hidden="true"><rect x="2" y="12.0" width="3" height="6" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="8" y="9.0" width="3" height="12" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="14" y="5.0" width="3" height="20" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="20" y="10.5" width="3" height="9" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="26" y="2.0" width="3" height="26" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="32" y="8.0" width="3" height="14" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="38" y="11.0" width="3" height="8" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="44" y="6.0" width="3" height="18" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="50" y="3.0" width="3" height="24" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="56" y="10.0" width="3" height="10" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="62" y="12.5" width="3" height="5" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="68" y="7.0" width="3" height="16" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="74" y="4.0" width="3" height="22" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="80" y="9.0" width="3" height="12" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="86" y="11.5" width="3" height="7" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="92" y="5.5" width="3" height="19" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="98" y="9.5" width="3" height="11" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="104" y="12.0" width="3" height="6" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="110" y="8.0" width="3" height="14" rx="1.5" fill="#7ea6f0" opacity=".75"/><rect x="116" y="10.5" width="3" height="9" rx="1.5" fill="#7ea6f0" opacity=".75"/></svg></a>
+        <a class="glass lift rv" href="https://github.com/Sudhir-Yadav28/Oralcancer" target="_blank" rel="noopener"><b>OncoAI</b><span>ResNet-50 oral-cancer screening with Grad-CAM explanations.</span><svg class="tv" viewBox="0 0 120 30" aria-hidden="true"><rect x="0" y="1" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="7" y="1" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="14" y="1" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="21" y="1" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="28" y="1" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="35" y="1" width="6" height="6" rx="1" fill="rgba(231,197,111,0.37)"/><rect x="42" y="1" width="6" height="6" rx="1" fill="rgba(231,197,111,0.59)"/><rect x="49" y="1" width="6" height="6" rx="1" fill="rgba(231,197,111,0.59)"/><rect x="56" y="1" width="6" height="6" rx="1" fill="rgba(231,197,111,0.37)"/><rect x="63" y="1" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="0" y="8" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="7" y="8" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="14" y="8" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="21" y="8" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="28" y="8" width="6" height="6" rx="1" fill="rgba(231,197,111,0.17)"/><rect x="35" y="8" width="6" height="6" rx="1" fill="rgba(231,197,111,0.61)"/><rect x="42" y="8" width="6" height="6" rx="1" fill="rgba(231,197,111,0.83)"/><rect x="49" y="8" width="6" height="6" rx="1" fill="rgba(231,197,111,0.83)"/><rect x="56" y="8" width="6" height="6" rx="1" fill="rgba(231,197,111,0.61)"/><rect x="63" y="8" width="6" height="6" rx="1" fill="rgba(231,197,111,0.17)"/><rect x="0" y="15" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="7" y="15" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="14" y="15" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="21" y="15" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="28" y="15" width="6" height="6" rx="1" fill="rgba(231,197,111,0.19)"/><rect x="35" y="15" width="6" height="6" rx="1" fill="rgba(231,197,111,0.63)"/><rect x="42" y="15" width="6" height="6" rx="1" fill="rgba(231,197,111,0.85)"/><rect x="49" y="15" width="6" height="6" rx="1" fill="rgba(231,197,111,0.85)"/><rect x="56" y="15" width="6" height="6" rx="1" fill="rgba(231,197,111,0.63)"/><rect x="63" y="15" width="6" height="6" rx="1" fill="rgba(231,197,111,0.19)"/><rect x="0" y="22" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="7" y="22" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="14" y="22" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="21" y="22" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="28" y="22" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/><rect x="35" y="22" width="6" height="6" rx="1" fill="rgba(231,197,111,0.43)"/><rect x="42" y="22" width="6" height="6" rx="1" fill="rgba(231,197,111,0.65)"/><rect x="49" y="22" width="6" height="6" rx="1" fill="rgba(231,197,111,0.65)"/><rect x="56" y="22" width="6" height="6" rx="1" fill="rgba(231,197,111,0.43)"/><rect x="63" y="22" width="6" height="6" rx="1" fill="rgba(231,197,111,0.06)"/></svg></a>
+      </div>
+
+      <div class="awards">
+        <div class="glass award rv">
+          <div class="tro" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+          <p><strong>Paytm × Sarvam Hackathon</strong>Winner, Merchant Track, and Winner, Best Use of Sarvam, for <em>Vyavahara</em>, a voice assistant for shop owners. <a href="https://github.com/avig14/vyavahara" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </div>
+        <div class="glass award rv">
+          <div class="tro" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+          <p><strong>Road to YC Hackathon</strong>Winner with <em>Reelsmith</em>, an agent harness that checks and repairs video edits. <a href="https://github.com/sudhir-yadav28/Teen-tigada-rty" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======== methods ======== -->
+    <section class="s" id="methods">
+      <div class="head rv">
+        <span class="label">§3 · Methods</span>
+        <h2>The maths behind the work</h2>
+        <p>Six tools I've used in practice, and what each one was for.</p>
+      </div>
+      <div class="glass eqs rv">
+        <div class="eq">
+          <h4>Probability of default <span>credit risk</span></h4>
+          <div class="math">P(y = 1 | x) = σ(β<sub>0</sub> + β<sup>⊤</sup>x)</div>
+          <p>Logistic regression as the interpretable baseline, boosted trees for lift; compared on AUC, where Gini = 2·AUC − 1.</p>
+        </div>
+        <div class="eq">
+          <h4>Robust anomaly score <span>transactions</span></h4>
+          <div class="math">z̃ = <span class="frac"><span>x − median(x)</span><span>1.4826 · MAD</span></span></div>
+          <p>Outlier-resistant z-scores, with the coefficient of variation <i>σ/μ</i> to separate regular from irregular cash flows.</p>
+        </div>
+        <div class="eq">
+          <h4>Market risk <span>portfolios</span></h4>
+          <div class="math">β = <span class="frac"><span>Cov(r<sub>p</sub>, r<sub>m</sub>)</span><span>Var(r<sub>m</sub>)</span></span><i>,</i>&nbsp; σ<sub>ann</sub> = σ<sub>d</sub>√252</div>
+          <p>Beta against the Nifty and annualised volatility set the rebalancing approval limits.</p>
+        </div>
+        <div class="eq">
+          <h4>SARIMAX <span>time series</span></h4>
+          <div class="math">φ(L)(log y<sub>t</sub> − s<sub>t</sub> − γ<sup>⊤</sup>x<sub>t</sub>) = θ(L)ε<sub>t</sub></div>
+          <p>Daily AQI with a yearly cycle <i>s<sub>t</sub></i> (three Fourier pairs) and event flags <i>x<sub>t</sub></i>; gains over baselines tested with Diebold–Mariano.</p>
+        </div>
+        <div class="eq">
+          <h4>Calibrated risk score <span>machine learning</span></h4>
+          <div class="math">s = min(10, ⌊10 · g(f(x))⌋ + 1)</div>
+          <p>Model probability <i>f(x)</i>, recalibrated by isotonic regression <i>g</i> fitted on held-out vehicles, then cut into ten equal-width bands: a 7 means a 60–70% chance.</p>
+        </div>
+        <div class="eq">
+          <h4>Wilson interval <span>agent evaluation</span></h4>
+          <div class="math"><span class="frac"><span>p̂ + z²/2n</span><span>1 + z²/n</span></span> ± <span class="frac"><span>z √(p̂(1−p̂)/n + z²/4n²)</span><span>1 + z²/n</span></span></div>
+          <p>Honest error bars for small test sets: 6 of 6 is not “100%”, it is somewhere between 0.61 and 1.00.</p>
+        </div>
+      </div>
+      <blockquote class="pull rv">
+        <p>“Essentially, all models are wrong, but some are useful.”</p>
+        <footer>George E. P. Box &amp; Norman R. Draper, Empirical Model-Building and Response Surfaces, 1987</footer>
+      </blockquote>
+    </section>
+
+
+    <!-- ======== notes ======== -->
+    <section class="s" id="notes">
+      <div class="head rv">
+        <span class="label">§4 · Notes</span>
+        <h2>Short notes</h2>
+        <p>Ideas I keep coming back to, from the work above. Click a note to open it.</p>
+      </div>
+      <div class="notes">
+        <details class="glass note rv">
+          <summary><span class="nn">4.1</span><span><h3>Why 6/6 isn't 100%</h3><p>Error bars for small test sets, with a slider to try it.</p></span><span class="rt">3 min</span></summary>
+          <div class="body">
+            <p>When an AI agent passes every test in a small set, it's tempting to report "100%". But an agent that only succeeds 80% of the time will also pass six out of six about one time in four. The honest report is a range.</p>
+            <p>The Wilson score interval gives that range. Unlike the textbook "p ± 1.96·√(p(1−p)/n)", it behaves sensibly at 0% and 100% and with very few trials, which is exactly where agent evaluations live. I use it in NeuroNetwork, and require all five repeated trials to pass before an agent counts as reliable.</p>
+            <div class="wil">
+              <div class="ctl">
+                <label>passes <b id="wkv">6</b><input id="wk" type="range" min="0" max="6" value="6"></label>
+                <label>trials <b id="wnv">6</b><input id="wn" type="range" min="1" max="60" value="6"></label>
+              </div>
+              <div id="wfig"></div>
+              <p id="wout" aria-live="polite"></p>
+            </div>
+            <p>Move "trials" up while keeping every trial a pass: the range tightens only slowly. That's the real cost of claiming reliability.</p>
+          </div>
+        </details>
+        <details class="glass note rv">
+          <summary><span class="nn">4.2</span><span><h3>AUC 0.88: what it says, and what it doesn't</h3><p>Reading a credit model's headline number carefully.</p></span><span class="rt">2 min</span></summary>
+          <div class="body">
+            <p>AUC is the probability that the model scores a randomly chosen defaulter as riskier than a randomly chosen non-defaulter. At 0.88, it gets that pair right 88% of the time; 0.5 would be a coin flip. Credit teams often quote the same thing as Gini = 2·AUC − 1, here 0.76.</p>
+            <div class="wil">
+              <div class="ctl"><label>cut-off <span class="lr">strict</span><input id="cut" type="range" min="0.15" max="0.85" step="0.01" value="0.5"><span class="lr">lenient</span></label></div>
+              <div id="aucfig"></div>
+              <p id="aucout" aria-live="polite"></p>
+              <p class="cap">Illustrative: two score distributions that give AUC 0.88. Applicants scoring above the cut-off are declined.</p>
+            </div>
+            <p>What AUC does not say: whether a predicted 10% default probability really means 10% (calibration), where to set the approval cut-off, or whether the ranking will hold next quarter when the applicant mix shifts. A model can rank well and still be badly calibrated, so AUC is where checking a credit model starts, not where it ends.</p>
+            <p>Move the cut-off and watch the trade-off: the AUC never changes, but the business result does. Choosing that line is a separate decision from building the model.</p>
+          </div>
+        </details>
+        <details class="glass note rv">
+          <summary><span class="nn">4.3</span><span><h3>The best of many is biased</h3><p>Why the top backtest, or the top prompt, usually disappoints.</p></span><span class="rt">2 min</span></summary>
+          <div class="body">
+            <p>Try 200 trading strategies with no real edge, pick the one with the best record, and it will look excellent, purely by luck. On new data it falls back to nothing. The more variants you try, the better the best one looks, and the less that means.</p>
+            <div class="wil">
+              <div class="ctl">
+                <label>strategies tried <b id="sv">200</b><input id="sn" type="range" min="1" max="400" value="200"></label>
+                <button class="btn ghost sm" type="button" id="rerun">Run again</button>
+              </div>
+              <div id="bofig"></div>
+              <p id="boout" aria-live="polite"></p>
+              <p class="cap">Simulated: every strategy has zero true edge (daily returns are pure noise, 1% volatility). Green: the best one over the first year. Yellow: the same strategy over the next six months.</p>
+            </div>
+            <p>The same selection bias hits machine learning and AI agents: the best of 50 prompts, or the best of 20 hyperparameter runs, overstates how good the method really is. The fixes are the same too: keep data the search never touched, count how many things you tried, and report intervals rather than one number. <span class="cite">See Bailey, Borwein, López de Prado &amp; Zhu, "The Probability of Backtest Overfitting", 2017.</span></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ======== skills ======== -->
+    <section class="s" id="skills">
+      <div class="head rv">
+        <span class="label">§5 · Toolkit</span>
+        <h2>Skills</h2>
+      </div>
+      <dl class="glass skills rv">
+        <div><dt>Mathematics</dt><dd><span>Probability theory</span><span>stochastic processes</span><span>martingales</span><span>convex optimisation</span><span>game theory</span><span>linear algebra</span><span>statistical inference</span><span>time-series analysis</span></dd></div>
+        <div><dt>ML &amp; statistics</dt><dd><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>XGBoost</span><span>Hugging Face</span><span>statistical modelling</span><span>feature engineering</span><span>Pandas</span><span>NumPy</span></dd></div>
+        <div><dt>LLMs &amp; agents</dt><dd><span>LangGraph</span><span>LangChain</span><span>RAG</span><span>MCP</span><span>vision-language models</span><span>local inference (vLLM, AWQ)</span><span>ChromaDB</span><span>Qdrant</span></dd></div>
+        <div><dt>Evaluation</dt><dd><span>LLM-as-a-judge</span><span>repeated-trial reliability testing</span><span>confidence intervals</span><span>red-teaming</span><span>human-in-the-loop</span></dd></div>
+        <div><dt>Languages &amp; backend</dt><dd><span>Python</span><span>SQL (PostgreSQL, MySQL)</span><span>Kotlin</span><span>C++</span><span>FastAPI</span><span>REST APIs</span><span>Docker</span><span>GCP</span><span>Git</span><span>Playwright</span></dd></div>
+        <div><dt>Coursework</dt><dd><span>Probability &amp; statistics</span><span>linear algebra</span><span>optimisation</span><span>econometrics</span><span>Python</span><span>C++</span></dd></div>
+      </dl>
+    </section>
+
+    <!-- ======== contact ======== -->
+    <section class="glass contact rv" id="contact">
+      <div>
+        <span class="label">§6 · Contact</span>
+        <h2>Looking for my next <em>internship.</em></h2>
+        <p>I'm open to internships in quantitative research, AI research and financial ML, on a team where I can learn from experienced people and contribute from the first week. Email reaches me fastest.</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="mailto:y.sudhir2804@gmail.com">y.sudhir2804@gmail.com</a>
+        <button class="btn ghost copy" type="button" data-copy="y.sudhir2804@gmail.com">Copy email</button>
+        <a class="icon" href="https://github.com/Sudhir-Yadav28" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-6.9A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.6 16 2.5a13.4 13.4 0 0 0-7 0C6.3.6 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.5 6.4 6.9a3.4 3.4 0 0 0-.9 2.6V22"/></svg></a>
+        <a class="icon" href="https://www.linkedin.com/in/sudhir-yadav-a53a7b376/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a class="icon" href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)" title="Resume"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">© 2026 Sudhir Yadav · Gurugram, India · Last updated December 2026</footer>
+</div>
+
+<script>
+const FULL = /full/.test(location.search);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (FULL) document.documentElement.classList.add('static');
+
+/* ---------- intro: black screen, the name writes itself, then the page opens ---------- */
+const introDone = new Promise(resolve => {
+  const intro = document.getElementById('intro'), html = document.documentElement;
+  if (FULL || REDUCED || !intro) { intro && intro.remove(); html.classList.add('ready'); resolve(); return; }
+  html.classList.add('intro');
+  let ended = false;
+  const end = () => {
+    if (ended) return; ended = true;
+    intro.classList.add('out');
+    html.classList.remove('intro'); html.classList.add('ready');
+    resolve();
+    setTimeout(() => intro.remove(), 1200);
+  };
+  setTimeout(end, 3000);
+  intro.addEventListener('click', end);
+  addEventListener('keydown', end, { once: true });
+});
+
+
+const NS = 'http://www.w3.org/2000/svg';
+const C = { up: '#7fcfa4', warn: '#e7c56f', grey: '#9b95b3', axis: '#7d7894', ink: '#efecf6', body: '#c3bed3' };
+function rng(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+const poly = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+const txt = (x, y, s, st, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" style="${st}">${s}</text>`;
+const MONO = (sz, col, w = 400) => `font:${w} ${sz}px var(--mono);fill:${col}`;
+const SANS = (sz, col, w = 400) => `font:${w} ${sz}px var(--sans);fill:${col}`;
+function erf(x) { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; }
+const Phi = x => 0.5 * (1 + erf(x / Math.SQRT2));
+function PhiInv(p) { let lo = -8, hi = 8; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (Phi(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
+
+/* two horizontal bars: before vs after (used for several small charts) */
+function beforeAfter(id, rows, max, fmt) {
+  const W = 230, L = 58, R = 34, X = v => L + (v / max) * (W - L - R);
+  let s = `<svg viewBox="0 0 ${W} ${rows.length * 34}" aria-hidden="true">`;
+  rows.forEach(([n, v, c], i) => {
+    const y = 4 + i * 34;
+    s += txt(0, y + 13, n, SANS(12, '#8a85a0'));
+    s += `<rect x="${L}" y="${y}" width="${W - L - R}" height="18" rx="2" fill="rgba(255,255,255,.05)"/><rect x="${L}" y="${y}" width="${X(v) - L}" height="18" rx="2" fill="${c}" opacity=".85" class="grow" style="transition-delay:${.45 + i * .2}s"/>`;
+    s += txt(X(v) + 7, y + 13, fmt(v), MONO(12, c, 500));
+  });
+  document.getElementById(id).innerHTML = s + '</svg>';
+}
+
+/* ---------- ticker: duplicate the list so it loops seamlessly ---------- */
+(function () {
+  const run = document.querySelector('#tape .run');
+  const copy = run.firstElementChild.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
+  run.appendChild(copy);
+})();
+
+/* ---------- Figure 1: experience timeline ---------- */
+(function () {
+  const jobs = [['Branding Pioneers', 'AI', 2, 4], ['Crefio', 'Fintech · ML', 4, 6], ['Pocket Fund', 'Private equity', 6, 9], ['VisorVolt', 'Computer vision', 11, 12.5]];
+  const pct = m => ((m - 1) / 11.5) * 100;
+  const months = [[1, 'Jan'], [4, 'Apr'], [7, 'Jul'], [10, 'Oct'], [12.5, 'now']];
+  let html = '<div class="gridlines" aria-hidden="true">' + months.map(([m]) => `<i style="left:${pct(m)}%"></i>`).join('') + '</div>';
+  jobs.forEach(([co, tag, a, b], i) => {
+    html += `<div class="row"><b>${co}</b> <span>· ${tag}</span><div class="track"><div class="bar" style="left:${pct(a)}%;width:${pct(b) - pct(a)}%;--bd:${i * 0.15}s"></div></div></div>`;
+  });
+  html += '<div class="months" aria-hidden="true">' + months.map(([m, l]) => `<em style="left:${pct(m)}%">${l}</em>`).join('') + '</div>';
+  document.getElementById('chart').innerHTML = html;
+})();
+
+/* ---------- Figure 2: baseline -> my result, for every measured result ---------- */
+(function () {
+  const F = C.up, A = '#b6a3f5', O = '#7ea6f0', M = C.warn;
+  // [label, where, baseline (what it is), my result, fmt, colour]
+  const rows = [
+    ['Credit-risk AUC', 'Crefio · vs random guessing', 0.50, 0.88, v => v.toFixed(2), F],
+    ['Manual review cut', 'Crefio · bank-statement checks', 0, 0.70, v => Math.round(v * 100) + '%', F],
+    ['Defects caught', 'NeuroNetwork · vs LLM judge, 6 cases', 3 / 6, 6 / 6, v => Math.round(v * 6) + '/6', A],
+    ['Forecast error cut', 'Delhi AQI · vs copying yesterday', 0, 0.16, v => Math.round(v * 100) + '%', M],
+    ['Serious-fault AUC', 'Vehicle risk · vs logistic, synthetic data', 0.89, 0.932, v => v.toFixed(2), M],
+    ['Junk OCR lines removed', 'VisorVolt · 21 → 13 lines', 0, 8 / 21, v => Math.round(v * 100) + '%', O],
+  ];
+  const W = 820, L = 250, R = 64, rh = 38, top = 22, H = top + rows.length * rh + 8;
+  const X = v => L + v * (W - L - R);
+  let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="ax">`;
+  [0, .25, .5, .75, 1].forEach(v => s += `<line x1="${X(v)}" x2="${X(v)}" y1="${top - 6}" y2="${H - 6}"/><text x="${X(v)}" y="10" text-anchor="middle">${v * 100}%</text>`);
+  s += '</g>';
+  rows.forEach(([lab, where, b, m, fmt, col], i) => {
+    const y = top + i * rh + rh / 2;
+    if (i % 2 === 0) s += `<rect x="0" y="${y - rh / 2}" width="${W}" height="${rh}" fill="rgba(255,255,255,.018)"/>`;
+    s += txt(0, y - 2, lab, SANS(13.5, C.ink, 500)) + txt(0, y + 13, where, SANS(11.5, '#77728d'));
+    s += `<line x1="${X(b)}" x2="${X(m)}" y1="${y}" y2="${y}" pathLength="1" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".55" class="draw" style="transition-delay:${0.1 + i * 0.06}s"/>`;
+    s += `<circle cx="${X(b)}" cy="${y}" r="5" fill="#14121c" stroke="#6b6680" stroke-width="2"/>`;
+    s += `<g class="fade" style="transition-delay:${0.5 + i * 0.06}s"><circle cx="${X(m)}" cy="${y}" r="6" fill="${col}" stroke="#14121c" stroke-width="2"/>`;
+    s += txt(X(m) + 12, y + 4, fmt(m), MONO(12.5, col, 500));
+    if (b > 0.04) s += txt(X(b) - 10, y + 4, fmt(b), MONO(11.5, '#77728d'), 'end');
+    s += '</g>';
+  });
+  document.getElementById('dumb').innerHTML = s + '</svg>';
+
+  // measured results by area: simply the rows above, counted by colour
+  const mix = [['Finance', F], ['AI agents & evaluation', A], ['Forecasting & ML', M], ['Operations & automation', O]].map(([n, c]) => [n, rows.filter(r => r[5] === c).length, c]);
+  const tot = mix.reduce((t, m) => t + m[1], 0);
+  let bar = '<div class="mixbar">', key = '<ul class="mixkey">';
+  mix.forEach(([n, v, c]) => { bar += `<i style="flex:${v};background:${c}"></i>`; key += `<li><i style="background:${c}"></i>${n}<b>${v}</b></li>`; });
+  document.getElementById('mix').innerHTML = bar + '</div>' + key + '</ul>';
+})();
+
+/* ---------- Experience mini charts ---------- */
+beforeAfter('f-visor', [['before', 21, C.grey], ['after', 13, C.up]], 24, v => v);
+beforeAfter('f-bp', [['before', 100, C.grey], ['after', 50, C.up]], 110, v => v);
+
+(function () {   // Pocket Fund: extracted P&L cells with confidence (illustrative)
+  const r = rng(11), rows = ['Revenue', 'COGS', 'Gross profit', 'Opex', 'EBITDA'], cols = 3;
+  const W = 230, L = 78, cw = (W - L) / cols, rh = 22;
+  let s = `<svg viewBox="0 0 ${W} ${rows.length * rh + 20}" aria-hidden="true">`;
+  ['FY23', 'FY24', 'FY25'].forEach((c, j) => s += txt(L + j * cw + cw / 2, 10, c, MONO(10, C.axis), 'middle'));
+  rows.forEach((n, i) => {
+    const y = 16 + i * rh;
+    s += txt(0, y + 14, n, SANS(11.5, '#8a85a0'));
+    for (let j = 0; j < cols; j++) {
+      const conf = (i === 3 && j === 0) || (i === 1 && j === 2) ? 0.52 + r() * 0.1 : 0.88 + r() * 0.11;
+      const low = conf < 0.7;
+      s += `<rect x="${L + j * cw + 2}" y="${y + 2}" width="${cw - 4}" height="${rh - 4}" rx="2" fill="${low ? 'rgba(231,197,111,.16)' : `rgba(127,207,164,${(conf - 0.6) * 0.7})`}" stroke="${low ? C.warn : 'none'}" stroke-width="1" class="pop" style="transition-delay:${.3 + (i * 3 + j) * .05}s"/>`;
+      s += txt(L + j * cw + cw / 2, y + 15, conf.toFixed(2), MONO(10.5, low ? C.warn : '#dff3e8'), 'middle');
+    }
+  });
+  document.getElementById('f-pocket').innerHTML = s + '</svg>';
+})();
+
+(function () {   // Crefio: ROC at AUC 0.88 (binormal, equal variance)
+  const a = Math.SQRT2 * PhiInv(0.88), W = 230, H = 150, L = 22, B = 18;
+  const X = f => L + f * (W - L - 4), Y = t => 4 + (1 - t) * (H - B - 4);
+  const pts = []; for (let i = 0; i <= 80; i++) { const f = Math.pow(i / 80, 2.2); pts.push([X(f), Y(f <= 0 ? 0 : f >= 1 ? 1 : Phi(a + PhiInv(f)))]); }
+  let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect x="${X(0)}" y="${Y(1)}" width="${X(1) - X(0)}" height="${Y(0) - Y(1)}" fill="none" stroke="rgba(255,255,255,.14)"/>`;
+  s += `<path d="${poly(pts)}L${X(1)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="rgba(127,207,164,.12)"/>`;
+  s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4"/>`;
+  s += `<path d="${poly(pts)}" pathLength="1" fill="none" stroke="${C.up}" stroke-width="1.8" class="draw"/>`;
+  s += txt(X(.55), Y(.3), 'AUC 0.88', MONO(12.5, '#fff', 500));
+  s += txt(X(.5), H - 3, 'false positive rate', MONO(9.5, C.axis), 'middle');
+  s += `<text transform="translate(9 ${Y(.5)}) rotate(-90)" text-anchor="middle" style="${MONO(9.5, C.axis)}">true positive rate</text></svg>`;
+  document.getElementById('roc').innerHTML = s;
+})();
+
+/* ---------- Figure 3: Wilson intervals ---------- */
+(function () {
+  const wil = (k, n, z = 1.96) => { const p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; };
+  const groups = [['Seeded defects caught', 'higher is better', [['Release gate', 6, 6, C.up], ['Text-only LLM judge', 3, 6, C.grey]]],
+                  ['False flags on clean runs', 'lower is better', [['Release gate', 0, 5, C.up], ['Text-only LLM judge', 2, 5, C.grey]]]];
+  const W = 520, L = 150, R = 50, X = v => L + v * (W - L - R);
+  let y = 0, s = '';
+  groups.forEach(([title, hint, rows]) => {
+    s += txt(0, y + 12, title, SANS(13, C.ink, 600)) + txt(W, y + 12, hint, MONO(10.5, C.axis), 'end');
+    y += 22;
+    rows.forEach(([name, k, n, col]) => {
+      const [l, h] = wil(k, n), cy = y + 14;
+      s += txt(0, cy + 4, name, SANS(12.5, C.body));
+      s += `<line x1="${X(0)}" x2="${X(1)}" y1="${cy}" y2="${cy}" stroke="rgba(255,255,255,.07)"/>`;
+      s += `<line x1="${X(l)}" x2="${X(h)}" y1="${cy}" y2="${cy}" stroke="${col}" stroke-width="2" class="grow"/><line x1="${X(l)}" x2="${X(l)}" y1="${cy - 5}" y2="${cy + 5}" stroke="${col}" stroke-width="1.5"/><line x1="${X(h)}" x2="${X(h)}" y1="${cy - 5}" y2="${cy + 5}" stroke="${col}" stroke-width="1.5"/>`;
+      s += `<circle cx="${X(k / n)}" cy="${cy}" r="5" fill="${col}" stroke="#14121c" stroke-width="2"/>`;
+      s += txt(W, cy + 4, `${k}/${n}`, MONO(12, col, 500), 'end');
+      y += 30;
+    });
+    y += 14;
+  });
+  let ax = ''; [0, .25, .5, .75, 1].forEach(v => ax += `<line x1="${X(v)}" x2="${X(v)}" y1="18" y2="${y - 10}" stroke="rgba(255,255,255,.05)"/>` + txt(X(v), y + 2, v, MONO(10, C.axis), 'middle'));
+  document.getElementById('wilson').innerHTML = `<svg viewBox="0 -2 ${W} ${y + 10}" aria-hidden="true">${ax}${s}</svg>`;
+})();
+
+/* ---------- Delhi AQI: RMSE by horizon (real, 2023 test) ---------- */
+(function () {
+  const W = 440, H = 210, L = 40, R = 118, T = 12, B = 30, hz = ['1 day', '7 days', '30 days'];
+  const X = i => L + i * (W - L - R) / 2, Y = v => T + (1 - v / 110) * (H - T - B);
+  const series = [
+    ['copy yesterday', [53.0, 79.3, 104.7], C.grey, ''],
+    ['seasonal average', [65.7, 65.7, 65.7], '#7ea6f0', '4 4'],
+    ['my SARIMAX', [44.6, 59.7, 62.4], C.up, '']];
+  let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  [0, 25, 50, 75, 100].forEach(v => s += `<line x1="${L}" x2="${W - R + 8}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.06)"/>` + txt(L - 8, Y(v) + 4, v, MONO(10, C.axis), 'end'));
+  hz.forEach((h, i) => s += txt(X(i), H - 8, h, MONO(10.5, C.axis), 'middle'));
+  const ends = [];
+  series.forEach(([n, v, c, dash], k) => {
+    s += `<path d="${poly(v.map((y, i) => [X(i), Y(y)]))}" pathLength="1" fill="none" stroke="${c}" stroke-width="${k === 2 ? 2.4 : 1.6}" ${dash ? `stroke-dasharray="${dash}"` : 'class="draw"'} style="transition-delay:${.1 + k * .15}s"/>`;
+    v.forEach((y, i) => s += `<circle cx="${X(i)}" cy="${Y(y)}" r="${k === 2 ? 4 : 3}" fill="${c}" class="pop"/>`);
+    ends.push([Y(v[2]), n, c, v[2]]);
+  });
+  ends.sort((a, b) => a[0] - b[0]); for (let i = 1; i < ends.length; i++) if (ends[i][0] - ends[i - 1][0] < 26) ends[i][0] = ends[i - 1][0] + 26;
+  ends.forEach(([y, n, c, v]) => s += txt(X(2) + 12, y, n, SANS(11.5, c, 500)) + txt(X(2) + 12, y + 13, v.toFixed(1), MONO(10.5, C.axis)));
+  s += txt(L, T - 2, 'RMSE', MONO(10, C.axis));
+  document.getElementById('aqi').innerHTML = s + '</svg>';
+})();
+
+/* ---------- Vehicle risk score: where the AUC comes from (real, test set) ---------- */
+(function () {
+  const rows = [['complaint only', .839, C.grey], ['sensors only', .854, C.grey], ['logistic regression, all inputs', .89, '#7ea6f0'], ['gradient boosting, all inputs', .932, C.up]];
+  const W = 440, L = 0, R = 46, X = v => L + (v - .5) / .5 * (W - L - R);
+  let s = `<svg viewBox="0 0 ${W} ${rows.length * 44 + 22}" aria-hidden="true">`;
+  rows.forEach(([n, v, c], i) => {
+    const y = i * 44;
+    s += txt(0, y + 12, n, SANS(12, i === 3 ? C.ink : '#9b95b3', i === 3 ? 500 : 400));
+    s += `<rect x="${X(.5)}" y="${y + 19}" width="${X(1) - X(.5)}" height="12" rx="2" fill="rgba(255,255,255,.05)"/>`;
+    s += `<rect x="${X(.5)}" y="${y + 19}" width="${X(v) - X(.5)}" height="12" rx="2" fill="${c}" opacity=".85" class="grow" style="transition-delay:${.15 + i * .12}s"/>`;
+    s += txt(X(v) + 8, y + 29, v.toFixed(v === .89 ? 2 : 3), MONO(11.5, c, 500));
+  });
+  const y = rows.length * 44 + 14;
+  [.5, .75, 1].forEach(v => s += txt(X(v), y, v, MONO(10, C.axis), v === .5 ? 'start' : v === 1 ? 'end' : 'middle'));
+  document.getElementById('vir').innerHTML = s + '</svg>';
+})();
+
+/* ---------- CatalogRAG: retrieval pipeline ---------- */
+(function () {
+  const W = 420, H = 104;
+  const box = (x, y, w, h, t, sub, col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="rgba(255,255,255,.04)" stroke="${col}" stroke-opacity=".55"/>` +
+    txt(x + w / 2, y + h / 2 + (sub ? -2 : 4), t, SANS(11.5, C.ink, 500), 'middle') + (sub ? txt(x + w / 2, y + h / 2 + 12, sub, MONO(9.5, C.axis), 'middle') : '');
+  const arrow = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="rgba(255,255,255,.3)" stroke-width="1.2" marker-end="url(#ah)" class="pop"/>`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="rgba(255,255,255,.4)"/></marker></defs>`;
+  s += box(0, 34, 72, 36, 'question', '', '#9b95b3');
+  s += box(112, 4, 96, 40, 'BM25', 'keywords', '#7ea6f0') + box(112, 60, 96, 40, 'embeddings', 'meaning', '#b6a3f5');
+  s += box(248, 34, 72, 36, 'RRF', 'fuse ranks', C.up) + box(352, 34, 68, 36, 'top 10', '', C.up);
+  s += arrow(72, 46, 110, 26) + arrow(72, 58, 110, 78) + arrow(208, 24, 246, 46) + arrow(208, 80, 246, 58) + arrow(320, 52, 350, 52);
+  document.getElementById('recall').innerHTML = s + '</svg>';
+})();
+
+/* ---------- Note 1: interactive Wilson interval ---------- */
+(function () {
+  const k = document.getElementById('wk'), n = document.getElementById('wn'), out = document.getElementById('wout'), fig = document.getElementById('wfig');
+  if (!k) return;
+  const wil = (k, n, z = 1.96) => { const p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; };
+  function draw() {
+    const N = +n.value; k.max = N; if (+k.value > N) k.value = N;
+    const K = +k.value, [lo, hi] = wil(K, N), W = 520, L = 10, R = 10, X = v => L + v * (W - L - R);
+    document.getElementById('wkv').textContent = K; document.getElementById('wnv').textContent = N;
+    let s = `<svg viewBox="0 0 ${W} 64" aria-hidden="true">`;
+    [0, .25, .5, .75, 1].forEach(v => s += `<line x1="${X(v)}" x2="${X(v)}" y1="10" y2="40" stroke="rgba(255,255,255,.07)"/>` + txt(X(v), 60, v, MONO(10.5, C.axis), 'middle'));
+    s += `<rect x="${X(lo)}" y="19" width="${Math.max(1, X(hi) - X(lo))}" height="12" rx="3" fill="rgba(127,207,164,.25)" stroke="${C.up}"/>`;
+    s += `<circle cx="${X(K / N)}" cy="25" r="6" fill="${C.up}" stroke="#14121c" stroke-width="2"/></svg>`;
+    fig.innerHTML = s;
+    out.innerHTML = `Observed <b>${K}/${N} = ${(K / N * 100).toFixed(0)}%</b>. The true pass rate is plausibly anywhere from <b>${(lo * 100).toFixed(0)}%</b> to <b>${(hi * 100).toFixed(0)}%</b>.`;
+  }
+  k.addEventListener('input', draw); n.addEventListener('input', draw); draw();
+})();
+
+/* ---------- PortfolioAdvisor: drift and rebalance (illustrative) ---------- */
+(function () {
+  const r = rng(77), W = 420, H = 104, L = 34, R = 6, tgt = 0.40, band = 0.05;
+  let w = tgt; const pts = [], hits = [];
+  for (let t = 0; t <= 120; t++) {
+    w += (r() - 0.42) * 0.012;
+    if (Math.abs(w - tgt) > band) { hits.push([t, w]); w = tgt; }
+    pts.push([t, w]);
+  }
+  const X = t => L + t / 120 * (W - L - R), Y = v => 6 + (1 - (v - 0.33) / 0.14) * (H - 24);
+  let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  s += `<rect x="${X(0)}" y="${Y(tgt + band)}" width="${X(120) - X(0)}" height="${Y(tgt - band) - Y(tgt + band)}" fill="rgba(182,163,245,.08)"/>`;
+  s += `<line x1="${X(0)}" x2="${X(120)}" y1="${Y(tgt)}" y2="${Y(tgt)}" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 4"/>`;
+  [[tgt + band, '45%'], [tgt, '40%'], [tgt - band, '35%']].forEach(([v, l]) => s += txt(L - 6, Y(v) + 3.5, l, MONO(10, C.axis), 'end'));
+  s += `<path d="${poly(pts.map(([t, v]) => [X(t), Y(v)]))}" pathLength="1" fill="none" stroke="#c9bdf5" stroke-width="1.5" class="draw"/>`;
+  hits.forEach(([t, v]) => s += `<circle cx="${X(t)}" cy="${Y(v)}" r="3.5" fill="none" stroke="${C.warn}" stroke-width="1.5"/>`);
+  s += txt(X(120), H - 2, '○ rebalance proposed', MONO(10, C.axis), 'end') + '</svg>';
+  document.getElementById('drift').innerHTML = s;
+})();
+
+
+/* ---------- Note 2: AUC and the cut-off (illustrative) ---------- */
+(function () {
+  const cut = document.getElementById('cut'); if (!cut) return;
+  const d = Math.SQRT2 * PhiInv(0.88);                // separation that gives AUC 0.88
+  const W = 520, H = 150, L = 10, R = 10, T = 14, B = 30, lo = -3.2, hi = 3.2 + d;
+  const X = z => L + (z - lo) / (hi - lo) * (W - L - R), pdf = (z, m) => Math.exp(-((z - m) ** 2) / 2);
+  const Y = v => H - B - v * (H - B - T);
+  const curve = m => { const pts = []; for (let z = lo; z <= hi; z += 0.05) pts.push([X(z), Y(pdf(z, m))]); return pts; };
+  const area = m => 'M' + X(lo) + ' ' + Y(0) + poly(curve(m)).replace('M', 'L') + 'L' + X(hi) + ' ' + Y(0) + 'Z';
+  function draw() {
+    const t = +cut.value, z = lo + t * (hi - lo);
+    const caught = 1 - Phi(z - d), lost = 1 - Phi(z);
+        let g = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+    g += `<path d="${area(0)}" fill="rgba(127,207,164,.14)" stroke="${C.up}" stroke-width="1.4"/>`;
+    g += `<path d="${area(d)}" fill="rgba(239,128,128,.13)" stroke="#ef8a8a" stroke-width="1.4"/>`;
+    g += `<rect x="${X(z)}" y="${T}" width="${X(hi) - X(z)}" height="${H - B - T}" fill="rgba(255,255,255,.05)"/>`;
+    g += `<line x1="${X(z)}" x2="${X(z)}" y1="${T - 6}" y2="${H - B}" stroke="${C.ink}" stroke-dasharray="3 3"/>`;
+    g += txt(X(0), Y(1) - 4, 'repaid', MONO(10.5, C.up), 'middle') + txt(X(d), Y(1) - 4, 'defaulted', MONO(10.5, '#ef8a8a'), 'middle');
+    g += txt(X(z) + 6, H - B - 6, 'declined →', MONO(10, C.ink));
+    g += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="rgba(255,255,255,.15)"/>` + txt(L, H - 10, 'lower risk score', MONO(10, C.axis)) + txt(W - R, H - 10, 'higher', MONO(10, C.axis), 'end');
+    document.getElementById('aucfig').innerHTML = g + '</svg>';
+    document.getElementById('aucout').innerHTML = `Declines <b>${(caught * 100).toFixed(0)}%</b> of future defaulters, but also turns away <b class="bad">${(lost * 100).toFixed(0)}%</b> of good applicants. AUC stays <b>0.88</b> either way.`;
+  }
+  cut.addEventListener('input', draw); draw();
+})();
+
+/* ---------- Note 3: best of many noise strategies ---------- */
+(function () {
+  const sn = document.getElementById('sn'); if (!sn) return;
+  const W = 520, H = 200, L = 40, R = 10, T = 10, B = 26, IS = 250, OS = 125, N = IS + OS;
+  let seed = 7;
+  function gauss(r) { return Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r()); }
+  function draw() {
+    const n = +sn.value, r = rng(seed * 9973 + 1); document.getElementById('sv').textContent = n;
+    const paths = [];
+    for (let i = 0; i < n; i++) { let v = 1; const p = [1]; for (let t = 1; t <= N; t++) { v *= 1 + 0.01 * gauss(r); p.push(v); } paths.push(p); }
+    let best = 0; paths.forEach((p, i) => { if (p[IS] > paths[best][IS]) best = i; });
+    let mn = 0.6, mx = 1.6; for (const p of paths) for (const v of p) { if (v < mn) mn = v; if (v > mx) mx = v; }
+    const X = t => L + t / N * (W - L - R), Y = v => T + (1 - (Math.log(v) - Math.log(mn)) / (Math.log(mx) - Math.log(mn))) * (H - T - B);
+    let g = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+    g += `<rect x="${X(IS)}" y="${T}" width="${X(N) - X(IS)}" height="${H - T - B}" fill="rgba(255,255,255,.035)"/>`;
+    [0.75, 1, 1.5].forEach(v => { if (v > mn && v < mx) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,${v === 1 ? .2 : .06})"/>` + txt(L - 6, Y(v) + 4, (v - 1 >= 0 ? '+' : '') + Math.round((v - 1) * 100) + '%', MONO(10, C.axis), 'end'); });
+    const step = Math.max(1, Math.floor(n / 120));
+    paths.forEach((p, i) => { if (i !== best && i % step === 0) g += `<path d="${poly(p.filter((_, t) => t % 3 === 0).map((v, k) => [X(k * 3), Y(v)]))}" fill="none" stroke="rgba(155,149,179,.16)" stroke-width="1"/>`; });
+    const b = paths[best];
+    g += `<path d="${poly(b.slice(0, IS + 1).map((v, t) => [X(t), Y(v)]))}" fill="none" stroke="${C.up}" stroke-width="2"/>`;
+    g += `<path d="${poly(b.slice(IS).map((v, t) => [X(IS + t), Y(v)]))}" fill="none" stroke="${C.warn}" stroke-width="2"/>`;
+    g += txt(X(IS / 2), H - 8, 'first year: pick the best', MONO(10, C.axis), 'middle') + txt(X(IS + OS / 2), H - 8, 'next 6 months', MONO(10, C.axis), 'middle');
+    document.getElementById('bofig').innerHTML = g + '</svg>';
+    const a = (b[IS] - 1) * 100, o = (b[N] / b[IS] - 1) * 100, f = v => { const r = Math.round(v); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r) + '%'; };
+    document.getElementById('boout').innerHTML = `Best of ${n}: <b>${f(a)}</b> in its first year, then <b class="${o < a / 3 ? 'bad' : ''}">${f(o)}</b> over the next six months. With zero true edge, its expected future return is 0%.`;
+  }
+  sn.addEventListener('input', draw);
+  document.getElementById('rerun').addEventListener('click', () => { seed++; draw(); });
+  draw();
+})();
+
+/* ---------- copy email ---------- */
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; }
+  catch { b.textContent = b.dataset.copy; }
+  setTimeout(() => (b.textContent = 'Copy email'), 2000);
+}));
+
+/* ---------- nav background + reveal on scroll ---------- */
+(function () {
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const els = document.querySelectorAll('.rv');
+  // siblings that appear together come in one after another
+  els.forEach(e => { const sib = [...e.parentElement.children].filter(c => c.classList.contains('rv')); const i = sib.indexOf(e); if (sib.length > 1 && !e.closest('.tl')) e.style.setProperty('--d', (i % 4) * 0.12 + 's'); });
+  els.forEach(e => e.addEventListener('transitionend', ev => { if (ev.propertyName === 'transform' && e.classList.contains('in')) e.classList.add('done'); }));
+  if (!('IntersectionObserver' in window) || FULL) { els.forEach(e => e.classList.add('in', 'done')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(e => io.observe(e));
+})();
+
+/* ---------- Lightning: one bolt with root-like branches, drawn down the page as you scroll ---------- */
+(function () {
+  const svg = document.getElementById('bolt');
+  const layers = { halo: svg.querySelector('#halo'), glow: svg.querySelector('#glow'), core: svg.querySelector('#core') };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || FULL;
+  let main = null, branches = [], shown = null, topY = 0;
+
+  function jag(x0, y0, x1, y1, amp, depth, r) {
+    let p = [[x0, y0], [x1, y1]];
+    for (let d = 0; d < depth; d++) {
+      const n = [p[0]];
+      for (let i = 0; i < p.length - 1; i++) {
+        const [ax, ay] = p[i], [bx, by] = p[i + 1];
+        const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1;
+        const off = (r() * 2 - 1) * amp;
+        n.push([(ax + bx) / 2 - dy / L * off, (ay + by) / 2 + dx / L * off], [bx, by]);
+      }
+      p = n; amp *= 0.55;
+    }
+    return p;
+  }
+
+  function addPath(pts, width) {
+    const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
+    const els = ['halo', 'glow', 'core'].map(k => {
+      const el = document.createElementNS(NS, 'path');
+      el.setAttribute('d', d); el.setAttribute('class', k);
+      el.setAttribute('stroke-width', k === 'core' ? width : k === 'glow' ? width * 2.6 : width * 7);
+      layers[k].appendChild(el);
+      return el;
+    });
+    const cum = [0];
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const len = cum[cum.length - 1];
+    els.forEach(el => { el.style.strokeDasharray = len + ' ' + (len + 20); el.style.strokeDashoffset = len; el.style.visibility = 'hidden'; });
+    return { pts, cum, len, els };
+  }
+
+  // page height measured from the content itself (ends at the footer), never from the bolt
+  const foot = document.querySelector('footer.page');
+  const pageH = () => Math.ceil(foot.getBoundingClientRect().bottom + scrollY + 32);
+  let builtH = 0;
+
+  function build() {
+    Object.values(layers).forEach(g => (g.innerHTML = ''));
+    svg.setAttribute('width', 0); svg.setAttribute('height', 0);
+    const W = document.documentElement.clientWidth;
+    const H = builtH = pageH();
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    const r = rng(20261214);
+    const narrow = W < 720;
+
+    const x = W * (narrow ? 0.95 : 0.76);
+    topY = document.getElementById('tape').getBoundingClientRect().bottom + scrollY;
+    let pts = jag(x, topY, x - 20, H + 10, narrow ? 110 : 330, 12, r);
+    pts = pts.map(([px, py]) => [Math.min(W * (narrow ? 0.985 : 0.9), Math.max(W * (narrow ? 0.9 : 0.64), px)), py]);
+    main = addPath(pts, 1.5);
+    main.maxY = []; let m = -Infinity;
+    pts.forEach(p => main.maxY.push(m = Math.max(m, p[1])));
+
+    branches = [];
+    const minX = W * (narrow ? 0.84 : 0.5), maxX = W - 8;
+    function grow(bx, by, ang, L, width, gen) {
+      const ex = Math.min(maxX, Math.max(minX, bx + Math.sin(ang) * L));
+      const ey = by + Math.cos(ang) * L;
+      const bp = jag(bx, by, ex, ey, L * 0.18, gen === 0 ? 7 : 5, r);
+      branches.push(Object.assign(addPath(bp, width), { y0: by, y1: Math.max(by + 60, ey) }));
+      if (gen >= 3) return;
+      const kids = gen === 0 ? 2 + Math.floor(r() * 2) : 1 + Math.floor(r() * 2);
+      for (let c = 0; c < kids; c++) {
+        const [sx, sy] = bp[Math.floor(bp.length * (0.25 + r() * 0.6))];
+        const spread = (0.25 + r() * 0.55) * (r() < 0.5 ? -1 : 1);
+        grow(sx, sy, ang + spread, L * (0.45 + r() * 0.25), width * 0.65, gen + 1);
+      }
+    }
+    const count = Math.round(H / (narrow ? 240 : 170));
+    for (let i = 0; i < count; i++) {
+      const k = Math.floor((0.02 + 0.96 * (i + r()) / count) * (pts.length - 1));
+      const [bx, by] = pts[k];
+      const side = r() < 0.5 ? -1 : 1;
+      const ang = side * (35 + r() * 40) * Math.PI / 180;
+      const L = (narrow ? 0.5 : 1) * ((side < 0 ? 140 : 110) + r() * 200);
+      grow(bx, by, ang, L, 1.0, 0);
+    }
+    if (shown === null || reduced) shown = reduced ? drawY() : topY;
+    render();
+  }
+
+  function drawY() {
+    const H = builtH, vh = innerHeight;
+    if (reduced) return H + 20;
+    const t = Math.min(1, Math.max(0, scrollY / Math.max(1, H - vh)));
+    return Math.max(scrollY + vh * 0.7, topY + t * (H + 20 - topY));
+  }
+
+  function lengthAtY(y) {
+    const { cum, maxY } = main;
+    let lo = 0, hi = maxY.length - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (maxY[mid] < y) lo = mid + 1; else hi = mid; }
+    return cum[lo];
+  }
+
+  function render() {
+    const l = lengthAtY(shown);
+    main.els.forEach(el => { el.style.strokeDashoffset = Math.max(0, main.len - l); el.style.visibility = l > 0.5 ? 'visible' : 'hidden'; });
+    branches.forEach(b => {
+      const t = Math.min(1, Math.max(0, (shown - b.y0) / Math.max(1, b.y1 - b.y0)));
+      b.els.forEach(el => { el.style.strokeDashoffset = b.len * (1 - t); el.style.visibility = t > 0.002 ? 'visible' : 'hidden'; });
+    });
+  }
+
+  function loop() {
+    const target = drawY();
+    if (Math.abs(target - shown) > 1) { shown += (target - shown) * 0.14; render(); }
+    requestAnimationFrame(loop);
+  }
+
+  function start() {
+    build(); requestAnimationFrame(loop);
+    // rebuild when the content gets taller or shorter (notes and case studies opening/closing)
+    let rt; new ResizeObserver(() => { if (Math.abs(pageH() - builtH) > 2) { clearTimeout(rt); rt = setTimeout(build, 120); } }).observe(document.body);
+  }
+  Promise.all([document.fonts ? document.fonts.ready : Promise.resolve(), introDone]).then(start);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 150); });
+})();
+</script>
+</body>
+</html>
