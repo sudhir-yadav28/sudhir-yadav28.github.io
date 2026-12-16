@@ -431,7 +431,16 @@
     .contact { padding: 40px 22px; margin-top: 84px; }
     .contact h2 { font-size: 33px; }
     .pull p { font-size: 22px; }
-    #bolt { opacity: .5; }
+    #bolt { opacity: .55; }
+    .fighead { flex-direction: column; gap: 6px; }
+    .card .tp { flex-wrap: wrap; row-gap: 6px; }
+    .job .rl { display: block; }
+    .job .rl span { display: inline; }
+    .job .rl span:last-child { display: block; margin-top: 2px; }
+    .job .rl span + span::before { margin: 0 8px; }
+    .job .rl span:last-child::before { content: none; }
+    .wil .cl { display: none; }
+    .wil .ctl { gap: 10px 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -835,7 +844,7 @@
           <div class="body">
             <p>AUC is the probability that the model scores a randomly chosen defaulter as riskier than a randomly chosen non-defaulter. At 0.88, it gets that pair right 88% of the time; 0.5 would be a coin flip. Credit teams often quote the same thing as Gini = 2·AUC − 1, here 0.76.</p>
             <div class="wil">
-              <div class="ctl"><label>cut-off <span class="lr">strict</span><input id="cut" type="range" min="0.15" max="0.85" step="0.01" value="0.5"><span class="lr">lenient</span></label></div>
+              <div class="ctl"><label><span class="cl">cut-off</span> <span class="lr">strict</span><input id="cut" type="range" min="0.15" max="0.85" step="0.01" value="0.5"><span class="lr">lenient</span></label></div>
               <div id="aucfig"></div>
               <p id="aucout" aria-live="polite"></p>
               <p class="cap">Illustrative: two score distributions that give AUC 0.88. Applicants scoring above the cut-off are declined.</p>
@@ -979,23 +988,31 @@ function beforeAfter(id, rows, max, fmt) {
     ['Serious-fault AUC', 'Vehicle risk · vs logistic, synthetic data', 0.89, 0.932, v => v.toFixed(2), M],
     ['Junk OCR lines removed', 'VisorVolt · 21 → 13 lines', 0, 8 / 21, v => Math.round(v * 100) + '%', O],
   ];
-  const W = 820, L = 250, R = 64, rh = 38, top = 22, H = top + rows.length * rh + 8;
-  const X = v => L + v * (W - L - R);
-  let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="ax">`;
-  [0, .25, .5, .75, 1].forEach(v => s += `<line x1="${X(v)}" x2="${X(v)}" y1="${top - 6}" y2="${H - 6}"/><text x="${X(v)}" y="10" text-anchor="middle">${v * 100}%</text>`);
-  s += '</g>';
-  rows.forEach(([lab, where, b, m, fmt, col], i) => {
-    const y = top + i * rh + rh / 2;
-    if (i % 2 === 0) s += `<rect x="0" y="${y - rh / 2}" width="${W}" height="${rh}" fill="rgba(255,255,255,.018)"/>`;
-    s += txt(0, y - 2, lab, SANS(13.5, C.ink, 500)) + txt(0, y + 13, where, SANS(11.5, '#77728d'));
-    s += `<line x1="${X(b)}" x2="${X(m)}" y1="${y}" y2="${y}" pathLength="1" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".55" class="draw" style="transition-delay:${0.1 + i * 0.06}s"/>`;
-    s += `<circle cx="${X(b)}" cy="${y}" r="5" fill="#14121c" stroke="#6b6680" stroke-width="2"/>`;
-    s += `<g class="fade" style="transition-delay:${0.5 + i * 0.06}s"><circle cx="${X(m)}" cy="${y}" r="6" fill="${col}" stroke="#14121c" stroke-width="2"/>`;
-    s += txt(X(m) + 12, y + 4, fmt(m), MONO(12.5, col, 500));
-    if (b > 0.04) s += txt(X(b) - 10, y + 4, fmt(b), MONO(11.5, '#77728d'), 'end');
+  const box = document.getElementById('dumb');
+  function drawDumb() {
+    const narrow = box.clientWidth < 560;
+    const W = narrow ? 360 : 820, L = narrow ? 8 : 250, R = narrow ? 52 : 64, rh = narrow ? 64 : 38, top = 22;
+    const H = top + rows.length * rh + 8, X = v => L + v * (W - L - R);
+    let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="ax">`;
+    [0, .25, .5, .75, 1].forEach(v => s += `<line x1="${X(v)}" x2="${X(v)}" y1="${top - 6}" y2="${H - 6}"/><text x="${X(v)}" y="10" text-anchor="middle">${v * 100}%</text>`);
     s += '</g>';
-  });
-  document.getElementById('dumb').innerHTML = s + '</svg>';
+    rows.forEach(([lab, where, b, m, fmt, col], i) => {
+      const y0 = top + i * rh, y = narrow ? y0 + 44 : y0 + rh / 2;
+      if (i % 2 === 0) s += `<rect x="0" y="${y0}" width="${W}" height="${rh}" fill="rgba(255,255,255,.018)"/>`;
+      if (narrow) s += txt(L, y0 + 16, lab, SANS(13.5, C.ink, 500)) + txt(L, y0 + 30, where, SANS(11, '#77728d'));
+      else s += txt(0, y - 2, lab, SANS(13.5, C.ink, 500)) + txt(0, y + 13, where, SANS(11.5, '#77728d'));
+      s += `<line x1="${X(b)}" x2="${X(m)}" y1="${y}" y2="${y}" pathLength="1" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".55" class="draw" style="transition-delay:${0.1 + i * 0.06}s"/>`;
+      s += `<circle cx="${X(b)}" cy="${y}" r="5" fill="#14121c" stroke="#6b6680" stroke-width="2"/>`;
+      s += `<g class="fade" style="transition-delay:${0.5 + i * 0.06}s"><circle cx="${X(m)}" cy="${y}" r="6" fill="${col}" stroke="#14121c" stroke-width="2"/>`;
+      s += txt(X(m) + 11, y + 4, fmt(m), MONO(12.5, col, 500));
+      if (b > 0.04) s += txt(X(b) - 10, y + 4, fmt(b), MONO(11, '#77728d'), 'end');
+      s += '</g>';
+    });
+    box.innerHTML = s + '</svg>';
+    box.dataset.narrow = narrow;
+  }
+  drawDumb();
+  addEventListener('resize', () => { if (String(box.clientWidth < 560) !== box.dataset.narrow) drawDumb(); });
 
   // measured results by area: simply the rows above, counted by colour
   const mix = [['Finance', F], ['AI agents & evaluation', A], ['Forecasting & ML', M], ['Operations & automation', O]].map(([n, c]) => [n, rows.filter(r => r[5] === c).length, c]);
@@ -1046,7 +1063,7 @@ beforeAfter('f-bp', [['before', 100, C.grey], ['after', 50, C.up]], 110, v => v)
   const wil = (k, n, z = 1.96) => { const p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; };
   const groups = [['Seeded defects caught', 'higher is better', [['Release gate', 6, 6, C.up], ['Text-only LLM judge', 3, 6, C.grey]]],
                   ['False flags on clean runs', 'lower is better', [['Release gate', 0, 5, C.up], ['Text-only LLM judge', 2, 5, C.grey]]]];
-  const W = 520, L = 150, R = 50, X = v => L + v * (W - L - R);
+  const W = innerWidth < 720 ? 390 : 520, L = innerWidth < 720 ? 118 : 150, R = 44, X = v => L + v * (W - L - R);
   let y = 0, s = '';
   groups.forEach(([title, hint, rows]) => {
     s += txt(0, y + 12, title, SANS(13, C.ink, 600)) + txt(W, y + 12, hint, MONO(10.5, C.axis), 'end');
@@ -1127,7 +1144,7 @@ beforeAfter('f-bp', [['before', 100, C.grey], ['after', 50, C.up]], 110, v => v)
   const wil = (k, n, z = 1.96) => { const p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - h), Math.min(1, c + h)]; };
   function draw() {
     const N = +n.value; k.max = N; if (+k.value > N) k.value = N;
-    const K = +k.value, [lo, hi] = wil(K, N), W = 520, L = 10, R = 10, X = v => L + v * (W - L - R);
+    const K = +k.value, [lo, hi] = wil(K, N), W = innerWidth < 720 ? 380 : 520, L = 10, R = 10, X = v => L + v * (W - L - R);
     document.getElementById('wkv').textContent = K; document.getElementById('wnv').textContent = N;
     let s = `<svg viewBox="0 0 ${W} 64" aria-hidden="true">`;
     [0, .25, .5, .75, 1].forEach(v => s += `<line x1="${X(v)}" x2="${X(v)}" y1="10" y2="40" stroke="rgba(255,255,255,.07)"/>` + txt(X(v), 60, v, MONO(10.5, C.axis), 'middle'));
@@ -1164,7 +1181,7 @@ beforeAfter('f-bp', [['before', 100, C.grey], ['after', 50, C.up]], 110, v => v)
 (function () {
   const cut = document.getElementById('cut'); if (!cut) return;
   const d = Math.SQRT2 * PhiInv(0.88);                // separation that gives AUC 0.88
-  const W = 520, H = 150, L = 10, R = 10, T = 14, B = 30, lo = -3.2, hi = 3.2 + d;
+  const W = innerWidth < 720 ? 380 : 520, H = innerWidth < 720 ? 170 : 150, L = 10, R = 10, T = 14, B = 30, lo = -3.2, hi = 3.2 + d;
   const X = z => L + (z - lo) / (hi - lo) * (W - L - R), pdf = (z, m) => Math.exp(-((z - m) ** 2) / 2);
   const Y = v => H - B - v * (H - B - T);
   const curve = m => { const pts = []; for (let z = lo; z <= hi; z += 0.05) pts.push([X(z), Y(pdf(z, m))]); return pts; };
@@ -1189,7 +1206,7 @@ beforeAfter('f-bp', [['before', 100, C.grey], ['after', 50, C.up]], 110, v => v)
 /* ---------- Note 3: best of many noise strategies ---------- */
 (function () {
   const sn = document.getElementById('sn'); if (!sn) return;
-  const W = 520, H = 200, L = 40, R = 10, T = 10, B = 26, IS = 250, OS = 125, N = IS + OS;
+  const W = innerWidth < 720 ? 380 : 520, H = innerWidth < 720 ? 230 : 200, L = 40, R = 10, T = 10, B = 26, IS = 250, OS = 125, N = IS + OS;
   let seed = 7;
   function gauss(r) { return Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r()); }
   function draw() {
@@ -1290,16 +1307,16 @@ document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', asyn
     const r = rng(20261214);
     const narrow = W < 720;
 
-    const x = W * (narrow ? 0.95 : 0.76);
+    const x = narrow ? W - 9 : W * 0.76;
     topY = document.getElementById('tape').getBoundingClientRect().bottom + scrollY;
-    let pts = jag(x, topY, x - 20, H + 10, narrow ? 110 : 330, 12, r);
-    pts = pts.map(([px, py]) => [Math.min(W * (narrow ? 0.985 : 0.9), Math.max(W * (narrow ? 0.9 : 0.64), px)), py]);
+    let pts = jag(x, topY, narrow ? x : x - 20, H + 10, narrow ? 10 : 330, 12, r);
+    pts = pts.map(([px, py]) => [narrow ? Math.min(W - 3, Math.max(W - 16, px)) : Math.min(W * 0.9, Math.max(W * 0.64, px)), py]);
     main = addPath(pts, 1.5);
     main.maxY = []; let m = -Infinity;
     pts.forEach(p => main.maxY.push(m = Math.max(m, p[1])));
 
     branches = [];
-    const minX = W * (narrow ? 0.84 : 0.5), maxX = W - 8;
+    const minX = narrow ? W - 19 : W * 0.5, maxX = narrow ? W - 1 : W - 8;
     function grow(bx, by, ang, L, width, gen) {
       const ex = Math.min(maxX, Math.max(minX, bx + Math.sin(ang) * L));
       const ey = by + Math.cos(ang) * L;
@@ -1319,7 +1336,7 @@ document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', asyn
       const [bx, by] = pts[k];
       const side = r() < 0.5 ? -1 : 1;
       const ang = side * (35 + r() * 40) * Math.PI / 180;
-      const L = (narrow ? 0.5 : 1) * ((side < 0 ? 140 : 110) + r() * 200);
+      const L = (narrow ? 0.3 : 1) * ((side < 0 ? 140 : 110) + r() * 200);
       grow(bx, by, ang, L, 1.0, 0);
     }
     if (shown === null || reduced) shown = reduced ? drawY() : topY;
