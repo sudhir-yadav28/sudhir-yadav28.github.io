@@ -10,7 +10,9 @@ Data Science & AI student exploring the mathematics behind markets and machine l
 
 ## About me
 
-I study Data Science & AI at Masters' Union, Gurugram, and IIT Guwahati (online). I like problems where the data is noisy and the answer can be checked: forecasting, risk models, model validation, and AI systems that have to be tested before anyone trusts them.
+I'm Sudhir, a Data Science & AI student at Masters' Union, Gurugram, and IIT Guwahati (online).
+
+I'm drawn to the mathematics underneath markets and machine learning: how randomness behaves, why models fail, and how to tell a real result from a lucky one. Alongside my coursework I build forecasting models, risk models and AI agents, and I'm working towards a career in quantitative and AI research.
 
 ## Current focus
 
