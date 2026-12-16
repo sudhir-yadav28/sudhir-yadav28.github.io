@@ -1,44 +1,45 @@
-# Sudhir Yadav · Portfolio
+# Sudhir Yadav
 
-Personal website of Sudhir Yadav, a Data Science & AI student working at the intersection of quantitative research, AI research and financial ML.
+**Quant research · AI research · Financial ML**
 
-**Live site:** https://sudhir-yadav28.github.io/
+Data Science & AI student exploring the mathematics behind markets and machine learning: stochastic processes, quantitative research and AI research.
 
-## About the site
+🌐 **Portfolio:** https://sudhir-yadav28.github.io/
 
-A single static page built with plain HTML, CSS and JavaScript. There is no framework, no build step and no external JavaScript library: every chart and figure on the page is drawn with inline SVG.
+---
 
-- Dark, research-paper style layout with numbered sections and figures
-- Interactive figures and short notes on statistics and model evaluation
-- Responsive on desktop, tablet and phone
-- Respects the "reduce motion" setting
+## About me
 
-## Files
+I study Data Science & AI at Masters' Union, Gurugram, and IIT Guwahati (online). I like problems where the data is noisy and the answer can be checked: forecasting, risk models, model validation, and AI systems that have to be tested before anyone trusts them.
 
-| File | Purpose |
+## Current focus
+
+Probability theory · convex optimisation · martingales · stochastic processes · reliable AI systems
+
+## Interests
+
+Quantitative finance · game theory · market microstructure · AI research
+
+## Featured projects
+
+| Project | What it is |
 |:--|:--|
-| `index.html` | The whole site: markup, styles and scripts |
-| `resume.pdf` | Résumé, linked from the page |
-| `og.png` | Preview image shown when the link is shared |
-| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+| **NeuroNetwork** | A release gate for AI agents that take actions: runs each agent in a mock environment, grades what changed rather than what was said, and reports reliability with Wilson intervals. *(in progress, team of 3)* |
+| [**Delhi AQI Forecast**](https://github.com/sudhir-yadav28/delhi-aqi-forecast) | Forecasting daily air quality 1, 7 and 30 days ahead with SARIMAX, baselines and LightGBM; chosen on 2022, tested once on 2023. |
+| [**Vehicle Inspection Risk Score**](https://github.com/sudhir-yadav28/vehicle-inspection-risk-score) | Predicts serious vehicle faults from complaints and sensor telemetry, with a calibrated 1–10 risk score (synthetic data). |
+| [**PortfolioAdvisor**](https://github.com/sudhir-yadav28/Trade-Portfolio-advisor) | Agentic portfolio rebalancing with drift detection, beta and volatility checks, and a human approving every trade. |
+| [**CatalogRAG**](https://github.com/sudhir-yadav28/catalog-rag) | Conversational recommendation agent using hybrid BM25 + embedding search with Reciprocal Rank Fusion. |
 
-## Run it locally
+## Skills
 
-Open `index.html` in a browser, or serve the folder:
-
-```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
-
-Add `?full` to the address to show the page with all animations finished.
-
-## Deployment
-
-Hosted on GitHub Pages from the `main` branch. Every push to `main` updates the live site within a minute or two.
+- **Mathematics:** probability theory, stochastic processes, martingales, convex optimisation, game theory, linear algebra, statistical inference, time-series analysis
+- **ML & statistics:** PyTorch, TensorFlow, scikit-learn, XGBoost, Hugging Face, statistical modelling, feature engineering, Pandas, NumPy
+- **LLMs & agents:** LangGraph, LangChain, RAG, MCP, vision-language models, local inference (vLLM, AWQ), ChromaDB, Qdrant
+- **Evaluation:** LLM-as-a-judge, repeated-trial reliability testing, confidence intervals, red-teaming, human-in-the-loop
+- **Languages & backend:** Python, SQL (PostgreSQL, MySQL), Kotlin, C++, FastAPI, REST APIs, Docker, GCP, Git, Playwright
 
 ## Contact
 
-- GitHub: [Sudhir-Yadav28](https://github.com/Sudhir-Yadav28)
-- LinkedIn: [sudhir-yadav](https://www.linkedin.com/in/sudhir-yadav-a53a7b376/)
 - Email: y.sudhir2804@gmail.com
+- LinkedIn: [sudhir-yadav](https://www.linkedin.com/in/sudhir-yadav-a53a7b376/)
+- GitHub: [Sudhir-Yadav28](https://github.com/Sudhir-Yadav28)
